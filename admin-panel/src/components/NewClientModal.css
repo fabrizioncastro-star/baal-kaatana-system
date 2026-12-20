@@ -1,0 +1,32 @@
+.client-password-box {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.client-password-help {
+  margin: 0;
+  font-size: 16px;
+  color: #bbb;
+}
+
+.client-password-box strong {
+  color: var(--protos-text, #fff);
+  font-size: 17px;
+}
+
+.client-password-box .activation-share {
+  width: 100%;
+}
+
+.client-access-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}

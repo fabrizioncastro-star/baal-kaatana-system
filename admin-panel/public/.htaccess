@@ -1,0 +1,15 @@
+# Panel admin en /sistema/ (React + Vite, rutas del lado del cliente).
+# Si la ruta pedida no es un archivo ni una carpeta, sirve index.html.
+RewriteEngine On
+RewriteBase /sistema/
+# Forzar HTTPS (estas reglas reemplazan a las de la raíz, así que se repite aquí)
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteRule ^index\.html$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . index.html [L]
+
+<IfModule mod_headers.c>
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>

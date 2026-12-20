@@ -1,0 +1,83 @@
+/* Envoltorio genérico para modales grandes (más ancho/espacioso que el
+   .modal-content chico usado en formularios simples de una sola pantalla).
+   Usado tanto por el asistente "Crear reserva" como por "Registrar cliente",
+   para que ambos formularios —que están conectados— se vean como parte del
+   mismo sistema. */
+.wiz-modal {
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border-strong);
+  max-width: 880px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  animation: slideUp 0.3s ease-out;
+}
+
+.wiz-modal.wiz-modal-narrow { max-width: 640px; }
+
+.wiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.75rem 1.75rem 0;
+}
+
+.wiz-header h2 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: var(--protos-text);
+}
+
+.wiz-subtitle {
+  color: var(--protos-text-muted);
+  font-size: 16px;
+  padding: 0 1.75rem;
+  margin: 0.4rem 0 1.4rem;
+}
+
+.wiz-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem;
+}
+
+.wiz-error { margin: 0 1.75rem; }
+
+.wiz-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1.1rem 1.75rem;
+  border-top: 1px solid var(--protos-border);
+}
+
+.wiz-footer.wiz-footer-split { justify-content: space-between; }
+
+.wiz-actions { display: flex; gap: 0.75rem; }
+
+@media (max-width: 768px) {
+  .wiz-modal,
+  .wiz-modal.wiz-modal-narrow { max-width: none; max-height: 100%; height: 100%; border: none; }
+  .wiz-footer,
+  .wiz-footer.wiz-footer-split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.9rem;
+  }
+
+  .wiz-actions {
+    width: 100%;
+  }
+
+  .wiz-actions > button {
+    flex: 1 1 0;
+    min-width: 0;
+    justify-content: center;
+  }
+  .wiz-header, .wiz-subtitle, .wiz-body, .wiz-footer {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}

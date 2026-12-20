@@ -1,0 +1,71 @@
+.legal-page {
+  padding: 20px 0 80px;
+}
+
+.legal-container {
+  max-width: 760px;
+}
+
+.legal-container h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  margin: 6px 0 6px;
+}
+
+.legal-updated {
+  color: var(--gray-light);
+  font-size: 16px;
+  margin-bottom: 32px;
+}
+
+.legal-container h2 {
+  font-size: 24px;
+  margin: 36px 0 12px;
+  color: var(--white);
+}
+
+.legal-container p {
+  color: var(--off-white);
+  line-height: 1.7;
+  margin-bottom: 14px;
+}
+
+.legal-container ul {
+  margin: 0 0 14px 20px;
+  color: var(--off-white);
+  line-height: 1.8;
+}
+
+.legal-container a {
+  text-decoration: underline;
+}
+
+.legal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 24px 0;
+  text-align: center;
+}
+
+.legal-footer p {
+  color: var(--gray-light);
+  font-size: 16px;
+}
+
+.legal-footer a {
+  text-decoration: underline;
+}
+
+/* Responsive: textos de 14px y enlaces del pie de 44px en celular */
+@media (max-width: 600px) {
+  .legal-footer p { font-size: 16px; }
+  /* Enlaces dentro del texto (ej. WhatsApp) con área de toque de 44px */
+  .legal-container a {
+    display: inline-block;
+    padding: 11px 0;
+    line-height: 22px;
+  }
+  .legal-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

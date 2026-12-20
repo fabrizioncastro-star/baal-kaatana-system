@@ -1,0 +1,328 @@
+.agenda-board {
+  /* Se sale del padding del panel-section para aprovechar todo el ancho
+     disponible: el calendario es la vista con más información del panel.
+     Con zoom:0.8 el margen también se escala, así que se compensa a
+     -2.5rem para que siga cancelando exactamente el padding (2rem) del
+     panel sin zoom. */
+  margin: 0 -2.5rem -2.5rem;
+  /* Todo el calendario a menor escala (como si el navegador tuviera menos
+     zoom solo en esta sección): más denso y se ve más de un vistazo,
+     igual que la referencia. */
+  zoom: 0.8;
+}
+
+.agenda-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--protos-border);
+  background: var(--protos-surface);
+}
+
+.agenda-grid {
+  display: grid;
+  min-width: 900px;
+  grid-template-columns: 84px repeat(var(--agenda-cols), 1fr);
+}
+
+.agenda-corner {
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background: var(--protos-surface);
+  border-bottom: 1px solid var(--protos-border);
+}
+
+.agenda-barber-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--protos-surface);
+  border-bottom: 1px solid var(--protos-border);
+  border-left: 1px solid var(--protos-border);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.3rem;
+}
+
+.agenda-barber-photo {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--protos-border-strong);
+  margin-bottom: 0.3rem;
+}
+
+.agenda-barber-name {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.02em;
+  color: var(--protos-text);
+}
+
+.agenda-barber-role {
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--protos-gold-dark);
+}
+
+.agenda-barber-count {
+  margin-top: 0.4rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  color: var(--protos-text-muted);
+  font-size: 16px;
+  padding: 0.25rem 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.agenda-hours-col {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--protos-surface);
+  border-left: 1px solid var(--protos-border);
+}
+
+.agenda-hour-label {
+  box-sizing: border-box;
+  padding: 6px 10px 0 0;
+  text-align: right;
+  font-size: 17px;
+  color: var(--protos-text-dim);
+  border-top: 1px solid var(--protos-border);
+  white-space: nowrap;
+}
+
+.agenda-col {
+  position: relative;
+  border-left: 1px solid var(--protos-border);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--protos-border) 0,
+    var(--protos-border) 1px,
+    transparent 1px,
+    transparent 100%
+  );
+  background-repeat: repeat-y;
+}
+
+.agenda-block-off {
+  position: absolute;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  box-sizing: border-box;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.02),
+    rgba(255, 255, 255, 0.02) 6px,
+    rgba(255, 255, 255, 0.05) 6px,
+    rgba(255, 255, 255, 0.05) 12px
+  );
+  color: var(--protos-text-dim);
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  overflow: hidden;
+}
+
+.agenda-appt {
+  min-height: 0;
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  border-left: 3px solid var(--protos-text-muted);
+  color: var(--protos-text);
+  text-align: left;
+  padding: 4px 8px;
+  cursor: pointer;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  /* Tipografía estándar del sistema (no BebasNeue/Thomsan, que son fuentes
+     de marca condensadas): a este tamaño se vuelven ilegibles. Una sans
+     común se lee mucho mejor en bloques chicos. */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  transition: filter 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.agenda-appt-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.agenda-appt:hover { filter: brightness(1.2); }
+
+/* Pendiente: amarillo. Completada (y pagada): verde. Cancelada: rojo apagado. */
+.agenda-appt.status-pending {
+  background: rgba(224, 165, 48, 0.16);
+  border-color: rgba(224, 165, 48, 0.4);
+  border-left-color: #e0a530;
+}
+
+.agenda-appt.status-completed {
+  background: rgba(76, 154, 106, 0.18);
+  border-color: rgba(76, 154, 106, 0.4);
+  border-left-color: var(--protos-success);
+}
+
+.agenda-appt.status-cancelled {
+  background: rgba(192, 57, 43, 0.12);
+  border-color: rgba(192, 57, 43, 0.35);
+  border-left-color: var(--protos-danger);
+  opacity: 0.6;
+}
+
+.agenda-appt-time {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--protos-text-muted);
+  letter-spacing: 0;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.agenda-appt-name {
+  flex: 1 1 auto;
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* Estado en la línea de la hora: punto de color (el texto completo va en
+   aria-label y title). Nunca se encoge, para que el nombre quede con el resto. */
+.agenda-appt-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--protos-text-muted);
+}
+
+.agenda-appt.status-pending .agenda-appt-dot { background: #e0a530; }
+.agenda-appt.status-completed .agenda-appt-dot { background: var(--protos-success); }
+.agenda-appt.status-cancelled .agenda-appt-dot { background: var(--protos-danger); }
+
+/* Texto del estado en bloques con alto: va al inicio de la línea del servicio. */
+.agenda-appt-status {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--protos-text);
+}
+
+.agenda-appt-service {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--protos-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Citas cortas (30 min): una sola línea centrada en el bloque. El nombre
+   tiene prioridad; el servicio ocupa lo que sobra y se recorta con "…". */
+.agenda-appt.is-compact {
+  justify-content: center;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.agenda-appt.is-compact .agenda-appt-name {
+  flex: 0 1 auto;
+}
+
+.agenda-appt.is-compact .agenda-appt-service {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.agenda-appt.is-compact .agenda-appt-service::before {
+  content: '· ';
+}
+
+/* Móvil: la agenda conserva la vista por barbero (una columna por barbero)
+   y se desplaza en horizontal dentro de su contenedor; la columna de horas
+   queda fija a la izquierda. Sin zoom para que el texto y los bloques se
+   vean a tamaño normal y los botones cumplan 44px. */
+@media (max-width: 768px) {
+  .agenda-board {
+    margin: 0 -1rem -1rem;
+    zoom: 1;
+  }
+
+  .agenda-grid {
+    min-width: calc(64px + var(--agenda-cols) * 180px);
+    grid-template-columns: 64px repeat(var(--agenda-cols), minmax(180px, 1fr));
+  }
+
+  .agenda-hours-col {
+    box-shadow: 1px 0 0 var(--protos-border);
+  }
+
+  .agenda-barber-header {
+    padding: 0.6rem 0.5rem;
+  }
+
+  .agenda-barber-photo {
+    width: 40px;
+    height: 40px;
+  }
+
+  .agenda-barber-name {
+    font-size: 1.05rem;
+  }
+
+  .agenda-barber-role {
+    font-size: 14px;
+  }
+
+  .agenda-barber-count {
+    font-size: 14px;
+  }
+
+  /* Los bloques de cita son el objetivo principal: su alto lo marca la
+     duración, no el mínimo de 44px de los botones. */
+  .agenda-appt {
+    min-width: 0;
+  }
+
+  .agenda-appt-name,
+  .agenda-appt-time {
+    font-size: 16px;
+  }
+
+  .agenda-appt-service,
+  .agenda-appt-status {
+    font-size: 14px;
+  }
+
+  /* Etiquetas de horario bloqueado/día libre: caben en la columna angosta. */
+  .agenda-block-off {
+    font-size: 14px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    letter-spacing: 0.02em;
+    padding: 4px 6px;
+    line-height: 1.2;
+  }
+}

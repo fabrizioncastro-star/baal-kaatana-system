@@ -1,0 +1,213 @@
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w, 260px);
+  background: #0f0f0f;
+  border-right: 1px solid var(--protos-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1.75rem 1.5rem;
+  border-bottom: 1px solid var(--protos-border);
+}
+
+.brand-logo {
+  height: 34px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--protos-gold);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text em {
+  font-style: normal;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--protos-text-muted);
+  margin-top: 3px;
+}
+
+/* Botón de menú: solo se ve en móvil (ver media query). */
+.side-menu-toggle {
+  display: none;
+}
+
+.side-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.25rem 1rem;
+}
+
+.side-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--protos-text-muted);
+  padding: 0.8rem 1.1rem;
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-align: left;
+  width: 100%;
+}
+
+.side-tab:hover {
+  border-color: var(--protos-border-strong);
+  color: var(--protos-text);
+}
+
+.side-tab.active {
+  background: var(--protos-gold);
+  border-color: var(--protos-gold);
+  color: #0b0b0b;
+}
+
+/* Cerrar sesion va abajo del menu, separado de las pestañas. */
+.side-footer {
+  margin-top: auto;
+  padding: 1rem;
+  border-top: 1px solid var(--protos-border);
+}
+
+.logout-btn:hover {
+  color: #e57373;
+  border-color: rgba(229, 115, 115, 0.4);
+}
+
+/* Tablet (vertical u horizontal): barra lateral compacta, solo iconos.
+   El texto de cada pestaña queda en el atributo title/aria-label. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --sidebar-w: 92px;
+  }
+
+  .brand {
+    justify-content: center;
+    padding: 1.25rem 0.5rem;
+  }
+
+  .brand-text,
+  .side-menu-toggle {
+    display: none;
+  }
+
+  .side-tabs {
+    padding: 1rem 0.6rem;
+  }
+
+  .side-tab {
+    justify-content: center;
+    padding: 0.85rem 0.4rem;
+    min-height: 48px;
+  }
+
+  .side-tab-label {
+    display: none;
+  }
+
+  .side-footer {
+    padding: 0.75rem 0.6rem;
+  }
+}
+
+/* Móvil: la barra lateral se vuelve una cabecera pegada arriba con el
+   botón "Menú"; al abrirlo se despliega la lista de pestañas a ancho completo. */
+@media (max-width: 768px) {
+  :root {
+    --sidebar-w: 0px;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    flex-direction: column;
+    overflow: visible;
+    border-right: none;
+    border-bottom: 1px solid var(--protos-border);
+  }
+
+  .sidebar.menu-open {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .brand {
+    padding: 0.75rem 1rem;
+    gap: 10px;
+  }
+
+  .brand-logo {
+    height: 30px;
+  }
+
+  .brand-text {
+    font-size: 1.05rem;
+  }
+
+  .side-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: auto;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0 0.9rem;
+    background: transparent;
+    border: 1px solid var(--protos-border-strong);
+    color: var(--protos-text);
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .side-tabs,
+  .side-footer {
+    display: none;
+  }
+
+  .sidebar.menu-open .side-tabs {
+    display: flex;
+    padding: 0.5rem 1rem 0.75rem;
+    gap: 0.25rem;
+  }
+
+  .sidebar.menu-open .side-footer {
+    display: block;
+  }
+
+  .side-tab {
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+  }
+}

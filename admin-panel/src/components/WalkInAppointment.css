@@ -1,0 +1,423 @@
+/* El envoltorio grande del modal (.wiz-modal, header, subtitle, body,
+   footer) vive en LargeModal.css, compartido con "Registrar cliente". */
+
+.wiz-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 1.75rem 1.25rem;
+  border-bottom: 1px solid var(--protos-border);
+}
+
+.wiz-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--protos-text-dim);
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.3rem 0;
+  transition: color 0.2s;
+}
+
+.wiz-step:disabled { cursor: not-allowed; opacity: 0.5; }
+.wiz-step:not(:disabled):hover { color: var(--protos-text); }
+
+.wiz-step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--protos-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.wiz-step.active { color: var(--protos-text); }
+.wiz-step.active .wiz-step-num { background: var(--protos-gold); color: #0b0b0b; border-color: var(--protos-gold); }
+.wiz-step.done:not(.active) .wiz-step-num { border-color: var(--protos-gold); color: var(--protos-gold); }
+
+.wiz-step-line {
+  flex: 1;
+  height: 1px;
+  background: var(--protos-border-strong);
+  max-width: 60px;
+}
+
+.wiz-selected-client {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 1rem 1.75rem 0;
+  color: var(--protos-text-muted);
+  font-size: 16px;
+}
+
+.wiz-selected-client strong { color: var(--protos-text); }
+
+/* ── Búsqueda (cliente y servicio) ── */
+.wiz-search-row { display: flex; gap: 0.75rem; margin-bottom: 1.1rem; }
+
+.wiz-search-input {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  padding: 0.75rem 0.95rem;
+  margin-bottom: 1.1rem;
+}
+
+.wiz-search-row .wiz-search-input { margin-bottom: 0; }
+
+.wiz-search-input svg { color: var(--protos-text-dim); flex-shrink: 0; }
+
+.wiz-search-input input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--protos-text);
+  font-size: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.wiz-search-input input::placeholder { color: var(--protos-text-dim); }
+
+/* ── Paso 1: Cliente ── */
+.wiz-client-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 1.1rem;
+}
+
+.wiz-client-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border);
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.wiz-client-row:hover { border-color: var(--protos-gold); }
+
+.wiz-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.wiz-client-info { display: flex; flex-direction: column; flex: 1; min-width: 0; gap: 1px; }
+.wiz-client-name { color: var(--protos-text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: 0.02em; font-size: 1.2rem; }
+.wiz-client-phone { color: var(--protos-text-muted); font-size: 14px; }
+.wiz-client-visits {
+  color: var(--protos-text-dim);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.wiz-empty-hint { color: var(--protos-text-dim); font-size: 16px; padding: 0.5rem 0 1rem; }
+
+.wiz-anon-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  background: none;
+  border: 1px dashed var(--protos-border-strong);
+  color: var(--protos-text-muted);
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.2s;
+}
+
+.wiz-anon-btn:hover { border-color: var(--protos-gold); color: var(--protos-text); }
+
+/* ── Paso 2: Servicio ── */
+.wiz-service-list { display: flex; flex-direction: column; gap: 6px; }
+
+.wiz-service-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border);
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+}
+
+.wiz-service-row:hover { border-color: var(--protos-border-strong); }
+.wiz-service-row.selected { border-color: var(--protos-gold); background: #1d1d1d; }
+
+.wiz-service-badge {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+}
+
+.wiz-service-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.wiz-service-name { color: var(--protos-text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: 0.02em; font-size: 1.2rem; }
+.wiz-service-meta { color: var(--protos-text-muted); font-size: 14px; text-transform: uppercase; letter-spacing: 0.03em; }
+.wiz-service-price { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 1.15rem; color: var(--protos-text); flex-shrink: 0; }
+
+/* ── Paso 3: Horario ── */
+.wiz-barbers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.wiz-barber-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border);
+  padding: 1.4rem 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.wiz-barber-card:hover { border-color: var(--protos-gold); }
+
+.wiz-barber-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--protos-border-strong);
+  margin-bottom: 0.5rem;
+}
+
+.wiz-barber-name { color: var(--protos-text); font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; letter-spacing: 0.02em; font-size: 1.3rem; }
+.wiz-barber-role { color: var(--protos-gold-dark); font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; }
+.wiz-barber-schedule { color: var(--protos-text-dim); font-size: 14px; margin-top: 0.35rem; line-height: 1.4; }
+
+.wiz-change-barber {
+  background: none;
+  border: none;
+  color: var(--protos-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 1.1rem;
+  padding: 0;
+}
+
+.wiz-change-barber:hover { color: var(--protos-text); }
+
+.wiz-calendar-row {
+  display: flex;
+  gap: 2.5rem;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.wiz-calendar { flex: 0 0 320px; }
+
+.wiz-cal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.wiz-cal-title { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 1.3rem; color: var(--protos-text); }
+.wiz-cal-nav { display: flex; gap: 6px; }
+
+.wiz-cal-nav button {
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: 1px solid var(--protos-border-strong);
+  color: var(--protos-text);
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.wiz-cal-nav button:hover:not(:disabled) { border-color: var(--protos-gold); }
+.wiz-cal-nav button:disabled { opacity: 0.25; cursor: default; }
+
+.wiz-cal-weekdays, .wiz-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.wiz-cal-weekdays span {
+  text-align: center;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--protos-text-dim);
+  padding-bottom: 4px;
+}
+
+.wiz-cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: none;
+  border: none;
+  color: var(--protos-text-muted);
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.wiz-cal-cell.empty { cursor: default; }
+.wiz-cal-cell:disabled { opacity: 0.3; cursor: default; }
+.wiz-cal-cell:not(:disabled):not(.empty):hover { background: var(--protos-surface-2); }
+
+.wiz-cal-cell.today .wiz-cal-day {
+  border: 1px solid var(--protos-border-strong);
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wiz-cal-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--protos-text-dim); }
+.wiz-cal-cell.selected { background: var(--protos-gold); color: #0b0b0b; }
+.wiz-cal-cell.selected .wiz-cal-dot { background: #0b0b0b; }
+.wiz-cal-cell.selected.today .wiz-cal-day { border-color: #0b0b0b; }
+
+.wiz-slots-col { flex: 1; min-width: 220px; }
+
+.wiz-slots-heading {
+  color: var(--protos-text-muted);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0 0 0.9rem;
+}
+
+.wiz-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.wiz-slot-pill {
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  color: var(--protos-text);
+  padding: 0.55rem 0.4rem;
+  text-align: center;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.wiz-slot-pill:hover { border-color: var(--protos-gold); }
+.wiz-slot-pill.selected { background: var(--protos-gold); border-color: var(--protos-gold); color: #0b0b0b; font-weight: 700; }
+
+.wiz-hint { color: var(--protos-text-dim); font-size: 16px; grid-column: 1 / -1; }
+
+/* ── Resumen en el footer (el footer en sí vive en LargeModal.css) ── */
+.wiz-summary { display: flex; flex-direction: column; }
+.wiz-total-label { font-size: 14px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--protos-text-dim); }
+.wiz-total-value { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 1.6rem; color: var(--protos-text); line-height: 1.1; }
+.wiz-duration { font-size: 14px; color: var(--protos-text-muted); }
+
+@media (max-width: 768px) {
+  .wiz-calendar-row { flex-direction: column; }
+  .wiz-search-row {
+    flex-wrap: wrap;
+  }
+
+  .wiz-search-row .wiz-search-input {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .wiz-search-row .btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  /* Calendario: 7 columnas que se reparten el ancho sin desbordar; las
+     celdas (botones) no conservan el padding horizontal de los botones. */
+  .wiz-cal-weekdays,
+  .wiz-cal-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .wiz-cal-cell {
+    padding: 0;
+    min-width: 0;
+  }
+
+  .wiz-barber-name {
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+  }
+
+  .wiz-barber-schedule {
+    font-size: 14px;
+  }
+
+  .wiz-steps {
+    gap: 0.35rem;
+  }
+
+  .wiz-step {
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .wiz-calendar { flex-basis: auto; width: 100%; }
+  .wiz-steps, .wiz-selected-client {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
+  }
+}

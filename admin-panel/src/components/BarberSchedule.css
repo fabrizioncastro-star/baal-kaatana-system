@@ -1,0 +1,102 @@
+.schedule-days {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+}
+
+.schedule-day {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border: 1px solid var(--protos-border);
+  border-radius: 0;
+  background: var(--protos-surface-2);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.schedule-day.day-off {
+  opacity: 0.45;
+}
+
+.day-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--protos-text);
+  min-width: 110px;
+  min-height: 44px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.day-toggle input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--protos-gold);
+}
+
+.day-times {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.day-times input[type='time'] {
+  padding: 6px 8px;
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border-strong);
+  border-radius: 0;
+  color: var(--protos-text);
+  font-size: 16px;
+}
+
+.day-times span {
+  color: var(--protos-text-muted);
+  font-size: 16px;
+}
+
+@media (max-width: 600px) {
+  .schedule-day {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  /* La fila de la etiqueta es la zona táctil del día: 44px de alto mínimo. */
+  .day-toggle {
+    min-width: 0;
+    min-height: 44px;
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .day-toggle input[type='checkbox'] {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  /* Dos horas y la palabra «a» dentro del ancho del modal, sin desbordar. */
+  .day-times {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .day-times input[type='time'] {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    font-size: 17px;
+  }
+}

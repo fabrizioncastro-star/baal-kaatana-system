@@ -1,0 +1,12 @@
+/* Bloque de enlace de activación: en blanco y negro, como el resto del panel. */
+.activation-share {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activation-help {
+  margin: 6px 0 0;
+  font-size: 16px;
+  color: #444;
+}

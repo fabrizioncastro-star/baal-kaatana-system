@@ -1,0 +1,54 @@
+.barbers-list {
+  overflow-x: auto;
+}
+
+.barbers-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.barbers-table thead {
+  background: var(--protos-surface-2);
+  border-bottom: 1px solid var(--protos-border-strong);
+}
+
+.barbers-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.barbers-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--protos-border);
+  color: var(--protos-text);
+}
+
+.barbers-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.barbers-table tbody tr:hover {
+  background-color: var(--protos-surface-2);
+}
+
+.barbers-table tbody tr.inactive-row {
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .barbers-table {
+    font-size: 16px;
+  }
+
+  .barbers-table th,
+  .barbers-table td {
+    padding: 0.75rem;
+  }
+}

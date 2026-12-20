@@ -1,0 +1,36 @@
+# Dependencias y builds
+node_modules/
+dist/
+
+# Secretos (usar backend/.env.example como plantilla)
+.env
+.env.*
+!.env.example
+
+# Datos reales: base de clientes/citas y fotos subidas desde el admin
+backend/db/*.db
+backend/db/*.db-journal
+backend/uploads/
+backend/whatsapp-sesion/
+
+# Imagenes que no se usan en la web
+pagina-web/no-se-usa/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+.claude/settings.local.json
+.claude/worktrees/
+
+# Backups de la base de datos (generados con npm run backup)
+backend/backups/
+
+# Datos privados. Nunca a git.
+privado/
+
+# Copias de la BD que crea el script de importación
+backend/db/*.bak

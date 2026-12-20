@@ -1,0 +1,89 @@
+.inventory-list {
+  overflow-x: auto;
+}
+
+.inventory-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.inventory-table thead {
+  background: var(--protos-surface-2);
+  border-bottom: 1px solid var(--protos-border-strong);
+}
+
+.inventory-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.inventory-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--protos-border);
+  color: var(--protos-text);
+}
+
+.inventory-table tbody tr:hover {
+  background-color: var(--protos-surface-2);
+}
+
+.product-thumb {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border: 1px solid var(--protos-border-strong);
+  display: block;
+  background: var(--protos-surface-2);
+}
+
+.product-thumb-empty {
+  display: flex;
+}
+
+.photo-upload {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.photo-preview {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border: 1px solid var(--protos-border-strong);
+  background: var(--protos-surface-2);
+  flex-shrink: 0;
+}
+
+.photo-preview-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--protos-text-dim);
+}
+
+.photo-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .inventory-table {
+    font-size: 16px;
+  }
+
+  .inventory-table th,
+  .inventory-table td {
+    padding: 0.75rem;
+  }
+}

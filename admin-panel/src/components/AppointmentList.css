@@ -1,0 +1,215 @@
+.appointment-list {
+  overflow-x: auto;
+}
+
+.appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 17px;
+}
+
+.appointments-table thead {
+  background: var(--protos-surface-2);
+  border-bottom: 1px solid var(--protos-border-strong);
+}
+
+.appointments-table th {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.appointments-table td {
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid var(--protos-border);
+  color: var(--protos-text);
+}
+
+.appointments-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.appointments-table tbody tr:hover {
+  background-color: var(--protos-surface-2);
+}
+
+.appointments-table tbody tr.status-cancelled,
+.appointments-table tbody tr.inactive-row {
+  opacity: 0.5;
+}
+
+.client-name {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  color: var(--protos-text);
+}
+
+.phone {
+  font-family: monospace;
+  color: var(--protos-text-muted);
+}
+
+.phone-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #25d366;
+  opacity: 0.85;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.whatsapp-link:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.service {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.1rem;
+  color: var(--protos-gold-light);
+}
+
+.barber {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.1rem;
+  color: var(--protos-text);
+}
+
+.date {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.05rem;
+  color: var(--protos-text-muted);
+}
+
+.time {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+  color: var(--protos-gold-light);
+}
+
+.price {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.25rem;
+  color: var(--protos-success);
+}
+
+/* Uso general para valores numéricos/cortos que no son precios (stock,
+   cantidades, duraciones, etc), para que todo el texto de las tablas
+   tenga la misma tipografía. */
+.value-num {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.1rem;
+  color: var(--protos-text);
+}
+
+.status {
+  text-align: center;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.badge-confirmed {
+  background: rgba(76, 154, 106, 0.15);
+  color: #6fc38f;
+  border: 1px solid rgba(76, 154, 106, 0.4);
+}
+
+.badge-pending {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--protos-gold-light);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.badge-cancelled {
+  background: rgba(192, 57, 43, 0.15);
+  color: #e07a6e;
+  border: 1px solid rgba(192, 57, 43, 0.4);
+}
+
+.badge-completed {
+  background: rgba(255, 255, 255, 0.18);
+  color: var(--protos-gold-light);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.actions {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--protos-text-muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 0;
+  transition: all 0.2s;
+}
+
+.btn-edit:hover {
+  background-color: var(--protos-surface-2);
+  color: var(--protos-gold-light);
+}
+
+@media (max-width: 1024px) {
+  .appointments-table {
+    font-size: 16px;
+  }
+
+  .appointments-table th,
+  .appointments-table td {
+    padding: 0.75rem;
+  }
+
+  /* Solo en la tabla de citas: estas clases también las usan las demás tablas
+     (barberos, clientes, etc.) y no deben ocultarse ahí. */
+  .appointments-table .client-name,
+  .appointments-table .service,
+  .appointments-table .barber {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .appointment-list {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .appointments-table {
+    min-width: 600px;
+  }
+}

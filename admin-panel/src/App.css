@@ -1,0 +1,183 @@
+/* Base más grande que el default del navegador (16px): como casi todo el
+   panel usa rem, esto sube el tamaño de letra de todo el sistema de una
+   sola vez (títulos, subtítulos, tablas, formularios, etc). */
+html {
+  font-size: 18px;
+}
+
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Misma paleta que example.com (pagina-web/styles.css), para que el
+     panel admin y el sitio publico se sientan parte del mismo sistema. */
+  --protos-bg: #090909;
+  --protos-surface: #111111;
+  --protos-surface-2: #1a1a1a;
+  --protos-border: rgba(255, 255, 255, 0.07);
+  --protos-border-strong: rgba(255, 255, 255, 0.18);
+  --protos-gold: #ffffff;
+  --protos-gold-light: #ffffff;
+  --protos-gold-dark: #a0a0a0;
+  --protos-red: #b3392c;
+  --protos-text: #e8e8e8;
+  --protos-text-muted: #a0a0a0;
+  --protos-text-dim: #8a8a8a; /* antes #6b6b6b (~3.5:1 sobre el fondo); la guía pide 4.5:1 para texto */
+  --protos-success: #4c9a6a;
+  --protos-danger: #c0392b;
+
+  /* Ancho de la barra de navegación; Navigation.css lo reduce en tablet
+     y en móvil (donde la barra pasa arriba y ocupa todo el ancho). */
+  --sidebar-w: 260px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--protos-bg);
+}
+
+h1, h2, h3 {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.app-shell {
+  min-height: 100vh;
+  background: var(--protos-bg);
+}
+
+.app-main {
+  /* Sin width:100%: un bloque en flujo normal ya se ajusta solo al espacio
+     restante tras el margen izquierdo (agregar width:100% además de los
+     márgenes lo hacía desbordar el viewport y aparecer corrido). Margen
+     superior chico en todas las secciones para no desperdiciar espacio
+     vertical, igual que se ajustó para la Agenda. */
+  margin: 0.5rem 1rem 1rem var(--sidebar-w);
+  padding: 0;
+  min-width: 0;
+}
+
+/* Tablet y móvil: la barra ocupa el ancho (móvil) o es compacta (tablet). */
+@media (max-width: 768px) {
+  .app-main {
+    margin: 0.5rem 0.75rem 1rem;
+  }
+}
+
+.panel-section {
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border);
+  border-radius: 0;
+  padding: 1.25rem 2rem 2rem;
+  margin-top: 0.5rem;
+  min-width: 0;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--protos-gold);
+  color: #0b0b0b;
+  border: none;
+  padding: 0.65rem 1.4rem;
+  border-radius: 0;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: all 0.2s;
+}
+
+.btn-primary:hover {
+  background: var(--protos-gold-light);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 768px) {
+  .panel-section {
+    padding: 1rem;
+  }
+
+  /* Botones solo de icono (cerrar, editar, flechas de fecha): cuadrados de
+     44px sin el padding horizontal de los botones de texto. */
+  .btn-close,
+  .btn-edit,
+  .agenda-nav-btn {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    padding: 0;
+  }
+
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Tablas dentro de su contenedor con scroll horizontal; no se encogen. */
+  table {
+    min-width: 100%;
+  }
+}
+
+/* Guía de UI: inputs y botones de 48px de alto en todos
+   los anchos, escritorio 1440 incluido. */
+input:not([type='checkbox']):not([type='radio']),
+select,
+textarea {
+  min-height: 48px;
+}
+
+button,
+.btn-primary {
+  min-height: 48px;
+}
+
+/* Botones de icono y sellos: cuadrados de 44px en todos los anchos. No heredan
+   el alto de 48px de arriba, que los dejaba rectangulares en las tablas. */
+button.btn-edit,
+a.btn-edit,
+button.btn-close,
+button.agenda-nav-btn,
+button.month-nav-btn,
+button.btn-add-type,
+button.visit-stamp {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* Tablet y móvil: texto de los campos a 16px o más, para que iOS no haga zoom. */
+@media (max-width: 1024px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Objetivos táctiles de al menos 44px (WCAG 2.5.5); los botones de texto ya tienen 48px arriba. */
+  .btn-close,
+  .btn-edit,
+  .agenda-nav-btn {
+    min-height: 44px;
+  }
+}

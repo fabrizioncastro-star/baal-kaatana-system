@@ -1,0 +1,94 @@
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--protos-bg);
+  padding: 2rem 1rem;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border);
+  padding: 2.75rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.login-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--protos-border);
+}
+
+.login-logo {
+  height: 56px;
+  width: auto;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--protos-text-muted);
+}
+
+.login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.login-field label {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--protos-text-muted);
+}
+
+.login-field input {
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  color: var(--protos-text);
+  padding: 0.85rem 1rem;
+  font-size: 17px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-field input:focus {
+  border-color: var(--protos-text);
+}
+
+.login-error {
+  margin: 0;
+  font-size: 17px;
+  color: #e57373;
+}
+
+.login-submit {
+  background: var(--protos-text);
+  color: #090909;
+  border: none;
+  padding: 0.95rem;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.login-submit:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

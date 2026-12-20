@@ -1,0 +1,97 @@
+.statistics {
+  margin-bottom: 2rem;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+.stat-card {
+  background: var(--protos-surface);
+  border: 1px solid var(--protos-border);
+  border-left: 3px solid var(--protos-border-strong);
+  border-radius: 0;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-left-color: var(--protos-gold);
+}
+
+.stat-card.stat-blue {
+  border-left-color: var(--protos-text-muted);
+}
+
+.stat-card.stat-green {
+  border-left-color: var(--protos-success);
+}
+
+.stat-card.stat-purple {
+  border-left-color: var(--protos-text-muted);
+}
+
+.stat-card.stat-gold {
+  border-left-color: var(--protos-gold);
+}
+
+.stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--protos-text-muted);
+}
+
+.stat-card.stat-green .stat-icon {
+  color: var(--protos-success);
+}
+
+.stat-card.stat-gold .stat-icon {
+  color: var(--protos-gold);
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-label {
+  margin: 0;
+  color: var(--protos-text-muted);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+
+.stat-value {
+  margin: 0.4rem 0 0 0;
+  color: var(--protos-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 2.3rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}

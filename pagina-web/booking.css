@@ -1,0 +1,1600 @@
+/* ── Página de reserva standalone (reservar-citas.html) ── */
+/* Mismo negro en toda la ventana que el que usan las tarjetas de servicio
+   y el contenedor de la página (--surface), sin la textura del sitio
+   principal ni un segundo tono de negro detrás. */
+body { background: var(--surface); }
+
+.bk-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 40px;
+  width: 100%;
+}
+
+.bk-page-logo .nav-logo-img { height: 52px; width: auto; display: block; }
+
+.bk-page-back {
+  color: var(--gray-light);
+  font-family: 'Thomsan', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.bk-page-back:hover { color: var(--white); }
+
+.bk-page {
+  display: flex;
+  justify-content: center;
+  padding: 12px 20px 60px;
+}
+
+.bk-page-card.bk-modal {
+  position: static;
+  width: 100%;
+  max-width: 1760px;
+  max-height: none;
+  padding: 24px 56px 56px;
+  overflow: visible;
+  background: transparent;
+  border: none;
+}
+
+.bk-step-narrow {
+  max-width: 880px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Pasos de servicio/barbero reusan las mismas tarjetas que la sección
+   pública del sitio (.svc-card / .barber-card), pero como botones clickeables. */
+.bk-page-card .svc-card,
+.bk-page-card .barber-card {
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  width: 100%;
+  transition: background var(--t), border-color var(--t), transform 0.15s ease;
+}
+
+/* Grilla de servicios más densa que en el sitio público: más columnas y
+   tarjetas más compactas para ver la mayor cantidad posible sin scrollear. */
+.bk-page-card .svc-grid {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.bk-page-card .svc-card {
+  padding: 22px 22px 18px;
+  border: 2px solid var(--white);
+}
+
+.bk-page-card .svc-card:hover {
+  border-color: var(--white);
+}
+
+.bk-page-card .svc-duration,
+.bk-page-card .svc-reserve {
+  color: var(--white);
+}
+
+.bk-page-card .svc-duration svg {
+  stroke: var(--white);
+}
+
+.bk-page-card .svc-reserve {
+  border-color: rgba(255,255,255,0.4);
+}
+
+.bk-page-card .svc-badges { margin-bottom: 10px; }
+.bk-page-card .svc-card-top { margin-bottom: 12px; }
+.bk-page-card .svc-footer { padding-top: 14px; }
+
+.bk-page-card .svc-reserve { pointer-events: none; }
+
+.barber-schedule {
+  font-family: 'Thomsan', sans-serif;
+  font-size: 16px;
+  color: var(--gray-light);
+  line-height: 1.6;
+}
+
+.bk-page-card .barber-card.selected {
+  border-color: var(--white);
+  background: var(--surface2);
+}
+
+.bk-page-card .barber-card.selected .barber-schedule { color: var(--off-white); }
+
+/* Promedio de estrellas + nº de reseñas (datos de /api/barbers/:id/reviews). */
+.barber-score {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 28px; /* todas las tarjetas alineadas aunque no tengan reseñas */
+  margin-bottom: 10px;
+}
+
+.barber-score .barber-rating { font-size: 20px; }
+
+.barber-reviews {
+  font-family: 'Thomsan', sans-serif;
+  font-size: 14px;
+  color: var(--gray-light);
+}
+
+.bk-page-card .barber-card.selected .barber-reviews { color: var(--off-white); }
+
+/* Al elegir un barbero, sus tarjetas se reemplazan por este bloque (calendario
+   + horarios) en el mismo lugar, sin scroll de por medio. Sin fondo ni borde
+   propios: usa directamente el fondo negro de la página, como el resto de
+   los pasos, en vez de verse como una caja aparte flotando adentro. */
+.bk-datetime-section {
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.bk-datetime-section h3 { font-size: 22px; margin: 12px 0 20px; }
+
+/* Calendario a la izquierda, horarios a la derecha, usando todo el ancho
+   disponible del paso (igual que las tarjetas de servicio/barbero). */
+.bk-dt-columns {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.bk-calendar { flex: 0 0 360px; }
+
+.bk-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.bk-cal-title {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 25px;
+  letter-spacing: 0.02em;
+  color: var(--white);
+}
+
+.bk-cal-nav { display: flex; gap: 8px; }
+
+.bk-cal-nav button {
+  width: 44px;
+  height: 44px;
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--off-white);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all var(--t);
+}
+
+.bk-cal-nav button:hover:not(:disabled) { border-color: var(--border-hi); color: var(--white); }
+.bk-cal-nav button:active:not(:disabled) { transform: scale(0.9); }
+.bk-cal-nav button:disabled { opacity: 0.25; cursor: default; }
+
+.bk-cal-weekdays,
+.bk-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.bk-cal-weekdays {
+  margin-bottom: 8px;
+}
+
+.bk-cal-weekdays span {
+  text-align: center;
+  font-family: 'Thomsan', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray-light);
+  padding-bottom: 6px;
+}
+
+.bk-cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: none;
+  border: none;
+  color: var(--off-white);
+  font-family: 'Thomsan', sans-serif;
+  font-size: 17px;
+  cursor: pointer;
+  transition: all var(--t);
+}
+
+.bk-cal-cell.empty { cursor: default; }
+
+.bk-cal-cell:disabled {
+  color: var(--gray-light);
+  opacity: 0.35;
+  cursor: default;
+}
+
+.bk-cal-cell:not(:disabled):not(.empty):hover { background: var(--surface2); }
+.bk-cal-cell:not(:disabled):not(.empty):active { transform: scale(0.92); }
+
+.bk-cal-cell.today .bk-cal-day {
+  border: 1px solid var(--border-hi);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bk-cal-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gray-light);
+}
+
+.bk-cal-cell.selected {
+  background: var(--white);
+  color: var(--bg);
+}
+
+.bk-cal-cell.selected .bk-cal-dot { background: var(--bg); }
+.bk-cal-cell.selected.today .bk-cal-day { border-color: var(--bg); }
+
+.bk-slots-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.bk-slots-heading {
+  font-family: 'Thomsan', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: var(--gray-light);
+  text-transform: uppercase;
+  margin: 0 0 14px;
+}
+
+/* Horarios agrupados en Mañana / Tarde / Noche, sin scroll interno */
+.bk-slot-group + .bk-slot-group { margin-top: 22px; }
+
+.bk-slot-group-title {
+  font-family: 'Thomsan', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--off-white);
+  margin-bottom: 10px;
+}
+
+.bk-slot-group-title span {
+  color: var(--gray-light);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  margin-left: 6px;
+}
+
+/* Columnas fijas (no auto-fill): 3 en tablet y celular, 4 en escritorio y 6 en pantallas anchas
+   (la columna de horarios es más angosta de lo que parece: con menos columnas la pastilla de 16px se parte en dos líneas) */
+.bk-slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 1101px) {
+  .bk-slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1280px) {
+  .bk-slot-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.bk-day-notice {
+  font-family: 'Thomsan', sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--off-white);
+  background: var(--surface2);
+  border: 1px solid var(--border-hi);
+  padding: 12px 14px;
+  margin: 0 0 18px;
+}
+
+.bk-slots-footer { margin-top: 24px; }
+
+.bk-slots-continue { width: 100%; text-align: center; }
+.bk-slots-continue:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.bk-slots-grid .bk-hint { grid-column: 1 / -1; }
+
+.bk-slot-pill {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--off-white);
+  min-height: 48px;
+  padding: 12px 6px;
+  text-align: center;
+  border-radius: 999px;
+  font-family: 'Thomsan', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--t);
+}
+
+/* Horario elegido: fondo blanco, texto negro, borde grueso y ✓ (no solo un cambio de tono) */
+.bk-slot-pill.selected {
+  background: var(--white);
+  color: var(--bg);
+  border: 2px solid var(--white);
+}
+.bk-slot-pill.selected::before { content: '✓ '; }
+
+.bk-slot-pill:hover { background: var(--white); color: var(--bg); border-color: var(--white); }
+.bk-slot-pill:active { transform: scale(0.93); }
+
+@media (max-width: 760px) {
+  .bk-dt-columns { flex-direction: column; }
+  .bk-calendar { flex-basis: auto; width: 100%; }
+  .bk-slots-col { width: 100%; }
+  .bk-slots-heading { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
+  /* Continuar queda fijo abajo mientras se elige el horario */
+  .bk-slots-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: var(--bg);
+    padding: 12px 0 16px;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .bk-page-card.bk-modal { padding: 8px 24px 40px; }
+}
+
+@media (max-width: 600px) {
+  .bk-page-header { padding: 16px 20px; }
+}
+
+/* ── Animaciones de transición entre pasos / sub-vistas ── */
+@keyframes bkFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.bk-anim-in { animation: bkFadeIn 0.35s ease; }
+
+.bk-page-card .svc-card:active,
+.bk-page-card .barber-card:active {
+  transform: scale(0.98);
+}
+
+.btn:active { transform: scale(0.97); }
+
+/* ── Modal de reserva ── */
+.bk-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.bk-overlay.bk-open { display: flex; }
+
+.bk-modal {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 40px 32px 32px;
+}
+
+.bk-modal h3 {
+  font-size: 34px;
+  color: var(--white);
+  margin: 4px 0 22px;
+}
+
+.bk-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--gray-light);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.bk-close:hover { color: var(--white); }
+
+.bk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.bk-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--off-white);
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  transition: all var(--t);
+  font-family: 'Thomsan', sans-serif;
+  font-size: 16px;
+}
+
+.bk-option:hover { border-color: var(--border-hi); color: var(--white); }
+
+.bk-option-name { font-weight: 500; }
+
+.bk-option-meta {
+  color: var(--gray-light);
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.bk-slot { justify-content: center; }
+
+.bk-hint {
+  color: var(--gray-light);
+  font-size: 17px;
+  padding: 12px 0;
+}
+
+.bk-input {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--white);
+  padding: 16px 18px;
+  font-family: 'Thomsan', sans-serif;
+  font-size: 17px;
+  margin-bottom: 14px;
+}
+
+.bk-phone-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.bk-phone-row .bk-phone-code {
+  flex: 0 0 110px;
+  margin-bottom: 0;
+}
+
+.bk-phone-row .bk-phone-number {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+select.bk-input {
+  appearance: none;
+  cursor: pointer;
+}
+
+input[type="date"].bk-input {
+  color-scheme: dark;
+}
+
+.bk-field-label {
+  display: block;
+  color: var(--gray-light);
+  font-size: 16px;
+  margin: -4px 0 8px;
+}
+
+.bk-policy {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+}
+
+.bk-policy strong {
+  display: block;
+  color: var(--white);
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+
+.bk-policy p {
+  color: var(--gray-light);
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.bk-error {
+  color: #ff6b6b;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.bk-lookup-msg {
+  color: var(--gray-light);
+  font-size: 17px;
+  margin: -4px 0 18px;
+  line-height: 1.5;
+}
+
+/* ── Paso 3, pantalla "Reservando como": tarjeta con el mismo look que la ventana de
+   progreso de fidelización (logo + texto + botón), a todo el ancho del paso. ── */
+.bk-client-card {
+  width: 100%;
+  background: linear-gradient(165deg, #161616 0%, #0c0c0c 100%);
+  border: 1px solid var(--border-hi);
+  padding: 56px 64px 48px;
+  position: relative;
+  text-align: center;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+}
+
+.bk-client-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.bk-client-card-logo {
+  display: block;
+  height: 76px;
+  margin: 0 auto 28px;
+}
+
+.bk-client-card h3 {
+  font-size: 40px;
+  margin-bottom: 14px;
+}
+
+.bk-client-card .bk-hint {
+  font-size: 18px;
+  margin: 0 0 32px;
+  padding: 0;
+}
+
+/* Error dentro de la tarjeta de sesión: alineado a la izquierda */
+.bk-client-card .bk-error {
+  text-align: left;
+}
+
+/* ── Paso de revisión final ── */
+.bk-review-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+
+.bk-review-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.bk-review-row[hidden] { display: none; }
+
+.bk-review-row span {
+  color: var(--gray-light);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.bk-review-row strong {
+  color: var(--white);
+  font-size: 17px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.bk-review-divider {
+  border-top: 1px solid var(--border);
+  margin: 6px 0;
+}
+
+.bk-submit { width: 100%; text-align: center; }
+.bk-continue { width: 100%; text-align: center; }
+
+/* ── Paso final: confirmación, misma tarjeta que el resto del flujo ── */
+.bk-success-card { max-width: 640px; margin: 0 auto; }
+
+.bk-success-check {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.bk-success-card h3 { margin-bottom: 22px; }
+
+.bk-success-msg { margin-bottom: 32px; }
+
+.bk-success-detail {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  margin: 0 0 8px;
+}
+
+.bk-success-datetime {
+  font-size: 18px;
+  color: var(--gray-light);
+  margin: 0 0 18px;
+}
+
+.bk-success-tagline {
+  font-size: 17px;
+  color: var(--off-white);
+  margin: 0;
+}
+
+.bk-done {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .bk-modal { padding: 32px 20px 24px; }
+}
+
+/* ── Botones "Crear mi tarjeta" / "Ver mi progreso" ── */
+.loyalty-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ── Modal simple (registro / consulta por DNI) ── */
+.lc-form-msg {
+  color: var(--gray-light);
+  font-size: 16px;
+  margin: -8px 0 16px;
+  line-height: 1.5;
+}
+
+.lc-form-label {
+  display: block;
+  color: var(--gray-light);
+  font-size: 16px;
+  margin: 4px 0 6px;
+}
+
+/* ── Tarjeta de fidelización (ventana de progreso) ── */
+.lc-card-overlay .bk-modal {
+  max-width: 420px;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border: none;
+}
+
+.lc-card {
+  background: linear-gradient(165deg, #161616 0%, #0c0c0c 100%);
+  border: 1px solid var(--border-hi);
+  padding: 32px 28px 28px;
+  position: relative;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+}
+
+.lc-card::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255,255,255,0.08);
+  pointer-events: none;
+}
+
+.lc-card-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: var(--gray-light);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.lc-card-close:hover { color: var(--white); }
+
+.lc-card-logo {
+  display: block;
+  height: 60px;
+  margin: 0 auto 18px;
+}
+
+.lc-card-birthday {
+  text-align: center;
+  color: #f0c95c;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 14px;
+}
+
+.lc-card-name {
+  text-align: center;
+  color: var(--white);
+  font-size: 20px;
+  margin: 0 0 2px;
+  letter-spacing: 0.02em;
+}
+
+.lc-card-dni {
+  text-align: center;
+  color: var(--gray-light);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.lc-card-count {
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.lc-card-count strong {
+  font-family: 'BebasNeue', sans-serif;
+  font-size: 48px;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.lc-card-count span {
+  display: block;
+  color: var(--gray-light);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 4px;
+}
+
+.lc-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 22px 0;
+}
+
+.lc-stamp {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--border-hi);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--gray-light);
+  transition: all var(--t);
+}
+
+.lc-stamp.filled {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--bg);
+}
+
+.lc-card-next {
+  text-align: center;
+  color: var(--gray-light);
+  font-size: 16px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.lc-rewards {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.lc-rewards li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--gray-light);
+}
+
+.lc-rewards li.unlocked { color: var(--white); }
+
+.lc-rewards .lc-reward-mark { flex-shrink: 0; }
+
+@media (max-width: 600px) {
+  .lc-card { padding: 28px 20px 22px; }
+}
+
+/* ── Responsive: pasos de reserva en celular ── */
+@media (max-width: 600px) {
+  /* Más ancho útil: el calendario de 7 columnas necesita ~308px de celdas de 44px */
+  .bk-page { padding: 8px 8px 48px; }
+  .bk-page-card.bk-modal { padding: 8px 12px 40px; }
+
+  /* Textos legibles y pastillas de horario de 44px */
+  .barber-schedule { font-size: 16px; }
+  .bk-slots-heading { font-size: 16px; }
+  /* Chips de horario: 16px de texto, 48px de alto y 3 columnas */
+  .bk-slot-pill { font-size: 17px; min-height: 48px; padding: 12px 6px; }
+  .bk-slot-grid { grid-template-columns: repeat(3, 1fr); }
+
+  /* Calendario: días y flechas de mes de 44px, sin huecos entre columnas */
+  .bk-cal-grid { gap: 0; }
+  .bk-cal-cell { min-height: 44px; }
+  .bk-cal-weekdays span { font-size: 16px; }
+
+  /* Tarjetas de acceso (DNI, mi cuenta): el padding de 64px lateral dejaba
+     los campos en 214px de 344px disponibles */
+  .bk-client-card { padding: 40px 20px 32px; }
+
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Rediseño B · blanco y negro editorial
+   Solo aplica con body.theme-b (reservar-citas.html y mi-cuenta.html).
+   La web pública (index.html) no tiene esa clase y sigue en negro.
+   ══════════════════════════════════════════════════════════════════ */
+body.theme-b {
+  --tb-bg: #FFFFFF;
+  --tb-surface: #F5F5F5;
+  --tb-surface2: #E3E3E3;
+  --tb-text: #000000;
+  --tb-muted: #525252;
+  --tb-border: rgba(0, 0, 0, 0.16);
+  --tb-line: rgba(0, 0, 0, 0.45);
+  background: var(--tb-bg);
+  color: var(--tb-text);
+}
+
+.theme-b [hidden] { display: none !important; }
+/* La barra superior se queda negra, igual que la de la portada:
+   logo original (sin invertir) y "Atrás" en blanco. */
+.theme-b .bk-page-header {
+  background: #090909;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.25);
+}
+.theme-b .bk-client-card-logo { filter: invert(1) grayscale(1); }
+.theme-b .bk-page-back { color: #FFFFFF; font-size: 17px; }
+.theme-b .bk-page-back:hover { color: #BDBDBD; }
+
+.theme-b .bk-page-card.bk-modal {
+  background: transparent;
+  border: none;
+  color: var(--tb-text);
+  max-width: 1120px;
+  padding: 8px 20px 140px;
+}
+.theme-b .bk-page { padding: 8px 16px 40px; }
+
+.theme-b h3 {
+  font-family: 'BebasNeue', sans-serif;
+  font-weight: 400;
+  color: var(--tb-text);
+  font-size: 38px;
+  line-height: 1;
+  margin: 8px 0 18px;
+}
+.theme-b .sec-label { display: none; }
+
+/* Progreso: 4 segmentos + "Paso N de 4" */
+.theme-b .bk-progress { margin: 4px 0 20px; }
+.theme-b .bk-progress-bar { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.theme-b .bk-progress-bar span { height: 4px; border-radius: 9px; background: var(--tb-surface2); }
+.theme-b .bk-progress-bar span.on { background: var(--tb-text); }
+.theme-b .bk-progress-label { margin-top: 8px; font-size: 16px; color: var(--tb-muted); }
+
+/* Botones y campos */
+.theme-b .btn-white,
+.theme-b .btn-ghost {
+  font-family: 'Thomsan', sans-serif;
+  min-height: 52px;
+  border-radius: 4px;
+  font-size: 17px;
+  letter-spacing: 0.04em;
+}
+.theme-b .btn-white { background: var(--tb-text); color: #FFFFFF; border: 1px solid var(--tb-text); }
+.theme-b .btn-white:hover { background: #262626; color: #FFFFFF; }
+.theme-b .btn-ghost { background: transparent; color: var(--tb-text); border: 1px solid var(--tb-text); }
+.theme-b .btn-ghost:hover { background: var(--tb-text); color: #FFFFFF; }
+.theme-b .btn:disabled,
+.theme-b .btn[disabled] { opacity: 0.4; cursor: not-allowed; }
+
+.theme-b .bk-input {
+  background: #FFFFFF;
+  border: 1px solid var(--tb-line);
+  border-radius: 4px;
+  color: var(--tb-text);
+  min-height: 52px;
+  padding: 14px 16px;
+  font-size: 17px;
+  margin-bottom: 16px;
+}
+.theme-b .bk-input:focus { outline: 2px solid var(--tb-text); outline-offset: 1px; }
+.theme-b .bk-input::placeholder { color: #8A8A8A; }
+.theme-b .bk-field-label { color: var(--tb-text); font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
+.theme-b .bk-hint { color: var(--tb-muted); font-size: 17px; line-height: 1.5; }
+.theme-b .bk-error { color: var(--tb-text); font-size: 17px; font-weight: 700; }
+.theme-b .bk-error::before { content: '⚠ '; }
+
+.theme-b .bk-policy { background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: 3px solid var(--tb-text); border-radius: 4px; color: var(--tb-text); }
+.theme-b .bk-policy strong { color: var(--tb-text); }
+.theme-b .bk-policy p { color: var(--tb-muted); }
+
+.theme-b .bk-client-card {
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: 4px;
+  padding: 28px 22px 26px;
+  color: var(--tb-text);
+}
+.theme-b .bk-client-card::before { display: none; }
+.theme-b .bk-client-card h3 { color: var(--tb-text); }
+.theme-b .bk-client-card .bk-hint { color: var(--tb-muted); }
+
+.theme-b .bk-review-box { background: var(--tb-surface); border: 1px solid var(--tb-border); border-radius: 4px; }
+.theme-b .bk-review-row { border-color: var(--tb-border); }
+.theme-b .bk-review-row span { color: var(--tb-muted); }
+.theme-b .bk-review-row strong { color: var(--tb-text); }
+.theme-b .bk-review-divider { border-color: var(--tb-border); background: var(--tb-border); }
+
+/* Servicios */
+.theme-b .svc-card {
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: 4px;
+  color: var(--tb-text);
+  padding: 20px;
+}
+.theme-b .svc-card:hover { background: var(--tb-surface2); border-color: var(--tb-text); }
+.theme-b .svc-card-top { margin-bottom: 14px; }
+.theme-b .svc-badge { color: var(--tb-muted); border-color: var(--tb-border); }
+.theme-b .svc-card h3 { font-size: 26px; color: var(--tb-text); margin: 0; }
+.theme-b .svc-price { font-family: 'BebasNeue', sans-serif; font-size: 24px; color: var(--tb-text); }
+.theme-b .svc-duration { color: var(--tb-muted); }
+.theme-b .svc-duration svg { stroke: var(--tb-muted); fill: none; }
+.theme-b .svc-footer { border-color: var(--tb-border); }
+.theme-b .svc-reserve {
+  background: var(--tb-text);
+  color: #FFFFFF;
+  border: 1px solid var(--tb-text);
+  border-radius: 4px;
+  padding: 10px 16px;
+}
+.theme-b .svc-card:hover .svc-reserve { color: #FFFFFF; border-color: var(--tb-text); }
+
+/* Barberos */
+.theme-b .barber-card {
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: 4px;
+  color: var(--tb-text);
+}
+.theme-b .barber-card:hover { border-color: var(--tb-text); }
+.theme-b .barber-card.selected { border: 2px solid var(--tb-text); }
+.theme-b .barber-card h3 { color: var(--tb-text); }
+.theme-b .barber-role,
+.theme-b .barber-schedule { color: var(--tb-muted); }
+.theme-b .barber-img { background: var(--tb-surface2); }
+
+/* ── Estructura del flujo: pasos a la izquierda y resumen a la derecha (escritorio).
+   Sin resumen (paso de servicio) el flujo ocupa todo el ancho. ── */
+.bk-flow-main { min-width: 0; }
+.bk-flow { display: block; }
+
+/* ── Resumen de la reserva (.bk-summary-panel). Escritorio: columna lateral pegada arriba. ── */
+.theme-b .bk-summary-panel {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-top: 3px solid var(--tb-text);
+  border-radius: 4px;
+  padding: 22px 22px 20px;
+  color: var(--tb-text);
+}
+.theme-b .bk-sp-toggle { display: none; }
+.theme-b .bk-sp-title { font-family: 'BebasNeue', sans-serif; font-weight: 400; font-size: 30px; line-height: 1; margin: 0 0 6px; }
+.theme-b .bk-sp-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--tb-border);
+}
+.theme-b .bk-sp-label {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tb-muted);
+}
+.theme-b .bk-sp-value {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--tb-text);
+  overflow-wrap: anywhere;
+}
+.theme-b .bk-sp-edit {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  background: none;
+  border: none;
+  color: var(--tb-text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.theme-b .bk-sp-edit:hover { color: var(--tb-muted); }
+.theme-b .bk-sp-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 2px solid var(--tb-text);
+}
+.theme-b .bk-sp-total .bk-sp-label { font-size: 16px; }
+.theme-b .bk-sp-price { font-family: 'BebasNeue', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; }
+.theme-b .bk-sp-compact { display: none; }
+
+/* Con resumen visible, en escritorio el flujo va en dos columnas */
+@media (min-width: 901px) {
+  .theme-b .bk-page-card.bk-has-summary { max-width: 1200px; }
+  .theme-b .bk-page-card.bk-has-summary .bk-flow {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 40px;
+    align-items: start;
+  }
+}
+
+/* Franja de 5 días */
+.theme-b .bk-strip-head { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 12px; }
+.theme-b .bk-strip-month { font-size: 17px; font-weight: 700; color: var(--tb-text); }
+.theme-b .bk-cal-toggle {
+  background: none;
+  border: none;
+  color: var(--tb-muted);
+  font: inherit;
+  font-size: 16px;
+  text-decoration: underline;
+  min-height: 44px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+.theme-b .bk-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-bottom: 22px; }
+.theme-b .bk-strip-day {
+  height: 70px;
+  border-radius: 4px;
+  border: 1px solid var(--tb-border);
+  background: var(--tb-surface);
+  color: var(--tb-text);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+}
+.theme-b .bk-strip-day:hover:not(:disabled) { border-color: var(--tb-text); }
+.theme-b .bk-strip-day.selected { background: var(--tb-text); color: #FFFFFF; border-color: var(--tb-text); font-weight: 700; }
+.theme-b .bk-strip-day:disabled { opacity: 0.35; cursor: default; }
+.theme-b .bk-strip-wd { font-size: 16px; }
+.theme-b .bk-strip-num { font-size: 22px; font-weight: 700; line-height: 1; }
+
+/* Calendario mensual (en celular se abre con "Ver calendario") */
+.theme-b .bk-cal-title { color: var(--tb-text); }
+.theme-b .bk-cal-nav button { border-color: var(--tb-line); color: var(--tb-text); }
+.theme-b .bk-cal-weekdays span { color: var(--tb-muted); font-size: 16px; }
+.theme-b .bk-cal-cell { color: var(--tb-text); }
+.theme-b .bk-cal-cell:not(:disabled):not(.empty):hover { background: var(--tb-surface2); }
+.theme-b .bk-cal-cell.today .bk-cal-day { border-color: var(--tb-text); }
+.theme-b .bk-cal-cell.selected { background: var(--tb-text); color: #FFFFFF; }
+.theme-b .bk-cal-cell.selected .bk-cal-dot { background: #FFFFFF; }
+.theme-b .bk-cal-cell:disabled { color: #8A8A8A; opacity: 0.45; }
+.theme-b .bk-cal-dot { background: var(--tb-text); }
+
+/* Horarios: chips de 48px, agrupados, el elegido en negro con ✓ */
+.theme-b .bk-slots-heading { font-family: 'BebasNeue', sans-serif; font-size: 30px; line-height: 1; color: var(--tb-text); margin: 0 0 14px; }
+.theme-b .bk-slot-group-title { color: var(--tb-text); }
+.theme-b .bk-slot-group-title span { color: var(--tb-muted); }
+.theme-b .bk-slot-pill {
+  background: var(--tb-surface);
+  border: 1px solid var(--tb-border);
+  border-radius: 4px;
+  color: var(--tb-text);
+  min-height: 48px;
+  font-weight: 500;
+  white-space: nowrap; /* "✓ 4:45 pm" no se parte en dos líneas */
+}
+.theme-b .bk-slot-pill:hover { background: var(--tb-surface2); color: var(--tb-text); border-color: var(--tb-border); }
+.theme-b .bk-slot-pill.selected { background: var(--tb-text); color: #FFFFFF; border: 2px solid var(--tb-text); }
+.theme-b .bk-day-notice { background: var(--tb-surface); border: 1px solid var(--tb-border); border-left: 3px solid var(--tb-text); color: var(--tb-text); border-radius: 4px; font-size: 17px; }
+
+/* Pie fijo con el resumen y Continuar */
+.theme-b .bk-slots-footer { margin-top: 20px; }
+.theme-b .bk-slots-summary { margin: 0 0 10px; font-size: 17px; color: var(--tb-muted); }
+.theme-b .bk-slots-summary strong { color: var(--tb-text); }
+.theme-b .bk-slots-continue { min-height: 54px; }
+/* Continuar queda fijo abajo también en tablet (hasta 1100 px) */
+@media (max-width: 1100px) {
+  .theme-b .bk-slots-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    background: #FFFFFF;
+    border-top: 1px solid var(--tb-border);
+    padding: 12px 0 16px;
+    margin-top: 16px;
+  }
+}
+
+/* Confirmación: textos en negro sobre fondo blanco (antes eran blancos sobre blanco) */
+.theme-b .bk-success-detail { color: var(--tb-text); }
+.theme-b .bk-success-datetime { color: var(--tb-muted); }
+.theme-b .bk-success-tagline { color: var(--tb-muted); }
+
+/* Escritorio: calendario siempre visible y sin el botón de desplegar */
+@media (min-width: 761px) {
+  .theme-b .bk-calendar[hidden] { display: block !important; }
+  .theme-b .bk-cal-toggle { display: none; }
+  .theme-b .bk-strip-head { display: none; }
+  .theme-b .bk-strip { display: none; }
+}
+
+/* Celular: franja de días + horarios (sin calendario completo hasta que se pida) */
+@media (max-width: 600px) {
+  /* Servicios en lista vertical (no carrusel horizontal) */
+  .theme-b .bk-service-list { display: grid; grid-template-columns: 1fr; gap: 12px; overflow: visible; scroll-snap-type: none; }
+  .theme-b .bk-service-list .svc-card { flex: none; width: 100%; min-width: 0; min-height: 0; scroll-snap-align: none; }
+  .theme-b .bk-page-card.bk-modal { padding: 8px 4px 140px; }
+  .theme-b h3 { font-size: 34px; }
+  .theme-b .bk-strip-day { height: 64px; }
+  .theme-b .bk-cal-nav button { width: 44px; height: 44px; }
+}
+
+/* ══════════════════════════════════════════════════════════════════
+   Paso 3 "Tus datos": primero el celular; después contraseña,
+   reclamo de ficha o registro. Rediseño B (blanco y negro). Formularios
+  : etiqueta arriba, botones de 48 px, errores en línea.
+   ══════════════════════════════════════════════════════════════════ */
+.theme-b .bk-stage { text-align: left; color: var(--tb-text); }
+.theme-b .bk-stage h3 { font-size: 34px; margin: 4px 0 10px; }
+.theme-b .bk-stage > .bk-hint { margin: 0 0 16px; }
+.theme-b .bk-phone-help { margin: -6px 0 14px; font-size: 16px; }
+.theme-b .bk-login-greeting { word-break: break-word; }
+.theme-b .bk-stage .bk-change-phone { display: block; margin: 10px auto 0; }
+
+/* Barra fija abajo con el botón principal (guía de UI: "Continuar" queda fijo en móvil).
+   Va al final de cada pantalla del paso 3: el botón ocupa todo el ancho y no parte el texto. */
+.theme-b .bk-actionbar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  margin: 12px 0 0;
+  padding: 12px 0 max(12px, env(safe-area-inset-bottom));
+  background: var(--tb-bg);
+  border-top: 1px solid var(--tb-border);
+}
+.theme-b .bk-actionbar .btn {
+  width: 100%;
+  min-height: 52px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Error debajo de cada campo: texto y símbolo, no solo color */
+.bk-field-error {
+  margin: -8px 0 14px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.bk-field-error[hidden] { display: none; }
+.theme-b .bk-field-error { color: var(--tb-text); }
+.theme-b .bk-field-error::before { content: '⚠ '; }
+
+/* Contraseña con botón "Mostrar" (área táctil de 48 px) */
+.bk-password-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 16px; }
+.bk-password-row .bk-input { flex: 1; min-width: 0; margin-bottom: 0; }
+.bk-password-toggle {
+  flex: 0 0 auto;
+  min-width: 88px;
+  min-height: 48px;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: 1px solid var(--tb-border, #D9D9D9);
+  border-radius: 4px;
+  color: var(--tb-text, #000);
+}
+.theme-b .bk-password-toggle:hover { background: var(--tb-surface, #F5F5F5); }
+
+/* Casilla de términos (área táctil de 44 px) */
+.bk-check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  margin: 14px 0 6px;
+  font-size: 17px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+.bk-check input { flex: 0 0 22px; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #000; }
+.theme-b .bk-check { color: var(--tb-text); }
+.theme-b .bk-check a { color: var(--tb-text); font-weight: 700; }
+
+/* Enlace de texto (p. ej. "Usar otro celular") con área táctil de 44 px */
+.bk-link-btn {
+  background: none;
+  border: none;
+  padding: 0 4px;
+  min-height: 44px;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.theme-b .bk-link-btn { color: var(--tb-text); font-weight: 700; font-size: 17px; }
+.theme-b .bk-link-btn:hover { color: var(--tb-muted); }
+
+/* "¿Olvidaste tu contraseña?" lleva a mi-cuenta.html?olvide=1 (misma pestaña) */
+.theme-b .bk-forgot-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--tb-text);
+  font-weight: 700;
+  font-size: 17px;
+  text-decoration: underline;
+}
+.theme-b .bk-forgot-link:hover { color: var(--tb-muted); }
+.theme-b .bk-forgot-link:focus-visible { outline: 2px solid var(--tb-text); outline-offset: 2px; }
+
+/* ── Reprogramar cita (mi-cuenta): modal grande con el calendario y los horarios de la reserva ── */
+#reschedule-modal { padding: 16px; }
+#reschedule-modal .bk-rs-modal {
+  max-width: 940px;
+  width: 100%;
+  max-height: 92vh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.bk-rs-head { flex: none; padding: 26px 56px 6px 28px; }
+.bk-rs-head h3 { margin: 0; }
+.bk-rs-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 28px 18px; }
+.bk-rs-current {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  border: 1px solid var(--tb-border);
+  background: var(--tb-surface);
+}
+.bk-rs-current-label { font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tb-muted); }
+.bk-rs-current-main { font-size: 17px; font-weight: 700; color: var(--tb-text); }
+.bk-rs-current-when { font-size: 17px; color: var(--tb-text); }
+.bk-rs-body {
+  display: grid;
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.bk-rs-calendar { flex: none; width: 100%; }
+.bk-rs-times { min-width: 0; }
+.bk-rs-slots .bk-slot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bk-rs-slots .bk-slot-pill { min-height: 48px; font-size: 17px; padding: 10px 6px; }
+.bk-rs-slots .bk-slot-group + .bk-slot-group { margin-top: 20px; }
+@media (min-width: 600px) {
+  .bk-rs-slots .bk-slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .bk-rs-slots .bk-slot-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+/* Por debajo de 860 px el calendario va arriba y los horarios debajo, a todo el ancho. */
+@media (max-width: 859px) {
+  .bk-rs-body { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+}
+.bk-rs-footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 28px 22px;
+  border-top: 1px solid var(--tb-border);
+  background: var(--tb-bg);
+}
+.bk-rs-error { margin: 0; }
+.bk-rs-summary { margin: 0; font-size: 17px; font-weight: 700; color: var(--tb-muted); }
+.bk-rs-summary.is-set { color: var(--tb-text); }
+.theme-b .bk-rs-confirm { width: 100%; min-height: 54px; }
+/* Pantalla completa en móvil: el modal ocupa todo el alto y el pie queda fijo abajo. */
+@media (max-width: 640px) {
+  #reschedule-modal { padding: 0; }
+  #reschedule-modal .bk-rs-modal {
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    border: none;
+  }
+  .bk-rs-head { padding: 22px 56px 4px 16px; }
+  .bk-rs-scroll { padding: 8px 16px 16px; }
+  .bk-rs-footer { padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); }
+}
+
+/* Sesión abierta */
+.theme-b .bk-session-stage { text-align: center; }
+.theme-b .bk-session-label { margin: 0; font-size: 17px; color: var(--tb-muted); }
+.theme-b .bk-session-name { font-size: 38px; margin: 2px 0 18px; word-break: break-word; }
+.theme-b .bk-session-phone-prompt { text-align: left; margin: 0 0 18px; }
+.theme-b .bk-session-phone-prompt .bk-hint { margin: 0 0 14px; }
+.theme-b .bk-session-stage .bk-policy { text-align: left; margin: 18px 0; }
+.theme-b .bk-session-continue { width: 100%; margin-top: 8px; }
+.theme-b .bk-logout { display: block; margin: 14px auto 0; min-height: 44px; font-size: 17px; }
+.bk-session-phone-row { margin-bottom: 0; }
+.bk-session-phone-row .bk-session-phone { flex: 1; margin-bottom: 0; }
+.bk-phone-prefix {
+  flex: 0 0 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0;
+  font-weight: 700;
+}
+.theme-b .bk-phone-prefix { color: var(--tb-text); background: var(--tb-surface); }
+
+/* Separador "o" entre Google y el formulario */
+.bk-or-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 18px 0 14px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.bk-or-divider::before,
+.bk-or-divider::after { content: ''; flex: 1; height: 1px; }
+.theme-b .bk-or-divider { color: var(--tb-muted); }
+.theme-b .bk-or-divider::before,
+.theme-b .bk-or-divider::after { background: var(--tb-border); }
+.bk-google-btn { display: flex; justify-content: center; }
+.bk-google-wrap { margin-bottom: 4px; }
+
+/* Éxito: "Ver en Mi cuenta" */
+.theme-b .bk-account-done { margin-top: 18px; }
+.theme-b .bk-account-note { margin: 0 0 16px; text-align: center; }
+.theme-b .bk-to-account { display: block; width: 100%; }
+.theme-b .bk-done { display: block; margin-top: 12px; }
+/* Texto de la confirmación: sobre la tarjeta clara (antes salía en blanco sobre blanco) */
+.theme-b .bk-success-detail { color: var(--tb-text); }
+.theme-b .bk-success-datetime,
+.theme-b .bk-success-tagline { color: var(--tb-muted); }
+
+/* ══════════════════════════════════════════════════════════════════
+   Reserva #31: servicios por categoría, "Cualquier barbero", calendario
+   con días libres y resumen de la reserva (escritorio y celular).
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Servicios: Individuales / Paquetes */
+.theme-b .bk-svc-group + .bk-svc-group { margin-top: 32px; }
+.theme-b .bk-group-title {
+  font-family: 'BebasNeue', sans-serif;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--tb-text);
+  margin: 0 0 14px;
+}
+.theme-b .svc-desc { color: var(--tb-muted); font-size: 17px; line-height: 1.5; margin: 0 0 14px; }
+
+/* "Cualquier barbero": la foto es el logo sobre negro */
+.theme-b .bk-any-img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--tb-text);
+}
+.theme-b .bk-any-img img { width: 62%; height: auto; object-fit: contain; }
+
+/* Tarjetas de barbero: en el paso con resumen la columna es más angosta; que no queden de 4 en una fila */
+.bk-page-card .bk-barber-list { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.theme-b .barber-role { font-size: 16px; }
+@media (max-width: 600px) {
+  .bk-page-card .bk-barber-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+}
+
+/* Calendario mensual y horarios a la derecha: con el resumen al lado, los chips quedan en 4 columnas */
+@media (min-width: 901px) {
+  .theme-b .bk-page-card.bk-has-summary .bk-slot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* Tablet con resumen al lado: calendario arriba (ancho máximo) y horarios debajo */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .theme-b .bk-page-card.bk-has-summary .bk-dt-columns { flex-direction: column; gap: 28px; }
+  .theme-b .bk-page-card.bk-has-summary .bk-calendar { flex: none; width: 100%; max-width: 420px; }
+  .theme-b .bk-page-card.bk-has-summary .bk-slots-col { width: 100%; }
+}
+/* Día sin horarios y día con horarios libres: el punto marca los que tienen */
+.theme-b .bk-cal-cell:disabled .bk-cal-day { text-decoration: line-through; }
+
+/* Celular: el resumen es una barra fija abajo (compacta) que se expande hacia arriba.
+   Los botones principales quedan encima de ella. */
+@media (max-width: 900px) {
+  .theme-b .bk-page-card { --dock-h: 0px; }
+  .theme-b .bk-page-card.bk-has-summary { --dock-h: 64px; }
+
+  .theme-b .bk-summary-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    max-height: 74vh;
+    padding: 0 16px max(0px, env(safe-area-inset-bottom));
+    background: #FFFFFF;
+    border: none;
+    border-top: 2px solid var(--tb-text);
+    border-radius: 0;
+    box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.12);
+  }
+  .theme-b .bk-summary-panel[hidden] { display: none !important; }
+
+  .theme-b .bk-sp-toggle {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 64px;
+    padding: 0;
+    background: none;
+    border: none;
+    color: var(--tb-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .theme-b .bk-sp-compact {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+  }
+  .theme-b .bk-sp-c1,
+  .theme-b .bk-sp-c2 {
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .theme-b .bk-sp-c1 { font-size: 17px; font-weight: 700; }
+  .theme-b .bk-sp-c2 { font-size: 16px; color: var(--tb-muted); }
+  .theme-b .bk-sp-chevron {
+    flex: 0 0 auto;
+    width: 10px;
+    height: 10px;
+    margin-right: 4px;
+    border-right: 2px solid var(--tb-text);
+    border-bottom: 2px solid var(--tb-text);
+    transform: rotate(-135deg);
+    transition: transform var(--t);
+  }
+  .theme-b .bk-summary-panel.open .bk-sp-chevron { transform: rotate(45deg); }
+
+  .theme-b .bk-sp-body { display: none; min-height: 0; flex: 1 1 auto; overflow-y: auto; padding: 0 0 16px; }
+  .theme-b .bk-summary-panel.open .bk-sp-body { display: block; }
+  .theme-b .bk-sp-title { display: none; }
+  .theme-b .bk-sp-price { font-size: 34px; }
+
+  /* Botones principales: encima de la barra del resumen */
+  .theme-b .bk-page-card.bk-has-summary .bk-actionbar { bottom: var(--dock-h); }
+  .theme-b .bk-page-card.bk-has-summary .bk-slots-footer { bottom: var(--dock-h); }
+}
+
+/* Reserva: los servicios van en una sola columna; anula el carrusel horizontal de la landing. */
+@media (max-width: 900px), (max-height: 500px) and (orientation: landscape) {
+  .theme-b .bk-service-list { grid-template-columns: minmax(0, 1fr); }
+  .theme-b .bk-service-list .svc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; overflow: visible; scroll-snap-type: none; padding-right: 0; }
+  .theme-b .bk-service-list .svc-card { flex: none; width: 100%; min-width: 0; scroll-snap-align: none; }
+}
+
+/* Nombres de barbero completos en celulares angostos (dos tarjetas por fila). */
+@media (max-width: 400px) {
+  .theme-b .barber-card h3 { font-size: 26px; }
+}
+
+/* ¿Para quién es la cita? */
+.bk-who { margin-bottom: 18px; }
+.bk-who-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.theme-b .bk-who-chip { font: inherit; font-size: 17px; min-height: 48px; padding: 8px 18px; background: var(--tb-surface); color: var(--tb-text); border: 1.5px solid var(--tb-border); border-radius: 4px; cursor: pointer; overflow-wrap: anywhere; }
+.theme-b .bk-who-chip.is-selected { background: var(--tb-text); color: #fff; border-color: var(--tb-text); }
+.bk-who-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.bk-who-form[hidden] { display: none; }
+.bk-who-form .bk-input { flex: 1 1 200px; margin-bottom: 0; }
+
+/* Cita confirmada: botones apilados del mismo ancho y "Volver" como enlace */
+.theme-b .bk-success-check { background: var(--tb-text); color: #FFFFFF; }
+.theme-b .bk-success-card .btn { display: block; box-sizing: border-box; width: 100%; max-width: none; margin: 12px 0 0; text-align: center; }
+.theme-b .bk-success-card .bk-done { display: block; margin-top: 12px; padding: 12px; color: var(--tb-text); font-size: 17px; text-decoration: underline; }

@@ -1,0 +1,169 @@
+/* Tarjeta Baal (pase tipo Wallet): componente tarjeta.js, usado en la landing y en Mi cuenta.
+   Colores fijos de la tarjeta (negro + franja clara de sellos, premios en dorado); el texto de debajo sigue el tema de cada página. */
+
+.tj-wrap {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  color: #111;
+}
+
+.tj-card {
+  position: relative;
+  background: #000;
+  color: #fff;
+  border: 1px solid #8a8a8a;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.tj-head { padding: 22px 24px 18px; }
+
+.tj-logo {
+  display: block;
+  width: min(268px, 78%);
+  height: auto;
+}
+
+.tj-band {
+  background: #f5f4f0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px 8px;
+  padding: 20px 14px;
+}
+
+.tj-sello {
+  position: relative;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  border-radius: 50%;
+}
+
+.tj-sello img {
+  position: absolute;
+  height: 100%;
+  width: auto;
+}
+
+/* Sello pendiente: figura gris dentro de un círculo */
+.tj-pendiente { border-color: #bdbbb5; }
+.tj-pendiente img { height: 72%; filter: grayscale(1); opacity: 0.3; }
+
+/* Premio escrito sobre el sello (50%, FREE) */
+.tj-premio {
+  position: relative;
+  font-family: 'BebasNeue', Impact, sans-serif;
+  font-size: clamp(22px, 7vw, 30px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #E5B02E;
+  -webkit-text-stroke: 5px #111;
+  paint-order: stroke fill;
+}
+
+.tj-info {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 12px;
+  padding: 20px 24px 26px;
+}
+
+.tj-col-der { text-align: right; }
+
+.tj-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tj-valor {
+  display: block;
+  margin-top: 4px;
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 300;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+/* Nombres largos: letra más pequeña (sin cortar palabras) */
+.tj-valor.tj-largo { font-size: 18px; }
+
+/* Debajo de la tarjeta */
+.tj-detalle {
+  margin-top: 18px;
+  color: #525252;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.tj-detalle strong { color: #000; }
+
+.tj-cumple {
+  margin: 0 0 8px;
+  color: #8a6400;
+  font-weight: 600;
+}
+
+.tj-proximo { margin: 0; }
+
+.tj-premios-lista {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.tj-premios-lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tj-premios-lista li.ganado { color: #000; font-weight: 600; }
+
+.tj-marca { flex-shrink: 0; }
+
+/* Ventana de la landing (fondo oscuro): la tarjeta + premios pueden ser más altos que la pantalla en celular.
+   El fondo hace scroll y el modal se centra con margin:auto (si no, se corta arriba y abajo). */
+.lc-card-overlay { overflow-y: auto; }
+.lc-card-overlay .bk-modal { max-height: none; margin: auto; }
+
+.lc-card-overlay .tj-detalle {
+  color: #A0A0A0;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+/* Botón de cerrar con área táctil de 44 px (booking.css lo deja en 16×28) */
+.lc-card-overlay .lc-card-close {
+  top: 6px;
+  right: 6px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lc-card-overlay .tj-detalle strong,
+.lc-card-overlay .tj-premios-lista li.ganado { color: #fff; }
+.lc-card-overlay .tj-cumple { color: #f0c95c; }
+.lc-card-overlay .tj-premios-lista { border-top-color: rgba(255, 255, 255, 0.12); }

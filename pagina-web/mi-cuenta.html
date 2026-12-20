@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mi cuenta | Baal Kaatana Barber Shop</title>
+  <meta name="description" content="Inicia sesión para ver, cambiar o cancelar tus citas en Baal Kaatana Barber Shop.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://example.com/mi-cuenta.html">
+
+  <link rel="icon" href="images/logo/LOGO.png" type="image/png">
+  <link rel="apple-touch-icon" href="images/logo/LOGO.png">
+  <meta name="theme-color" content="#090909">
+
+  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="booking.css?v=41">
+  <link rel="stylesheet" href="mi-cuenta.css?v=45">
+  <link rel="stylesheet" href="tarjeta.css?v=3">
+</head>
+<body class="theme-b">
+
+<header class="bk-page-header">
+  <a href="index.html" class="bk-page-logo">
+    <img src="images/logo/LOGO.png" alt="Baal Kaatana Barber Shop" class="nav-logo-img">
+  </a>
+  <a href="#" class="bk-page-back" id="header-action">‹ Atrás</a>
+</header>
+
+<main class="bk-page">
+
+  <!-- ── Vista: no logueado (login / registro) ── -->
+  <section id="auth-view" class="bk-client-card mc-auth-card">
+    <img src="images/logo/LOGO.png" alt="Baal Kaatana Barber Shop" class="bk-client-card-logo">
+
+    <div class="mc-tabs">
+      <button type="button" class="mc-tab mc-tab-active" data-tab="login">Iniciar sesión</button>
+      <button type="button" class="mc-tab" data-tab="register">Crear cuenta</button>
+    </div>
+
+    <p class="bk-hint mc-notice" id="login-notice" hidden></p>
+
+    <!-- Login -->
+    <form id="login-form" class="mc-form">
+      <label class="bk-field-label" for="login-phone">Teléfono (WhatsApp)</label>
+      <input type="tel" class="bk-input" id="login-phone" placeholder="Ej: 51987654321" inputmode="tel" autocomplete="tel" required>
+      <label class="bk-field-label" for="login-password">Contraseña</label>
+      <input type="password" class="bk-input" id="login-password" placeholder="Tu contraseña" autocomplete="current-password" required>
+      <a class="mc-link" href="https://wa.me/51999999999?text=Hola%2C%20quiero%20cambiar%20mi%20contrase%C3%B1a%20de%20Baal%20Kaatana." target="_blank" rel="noopener noreferrer">¿Olvidaste tu contraseña? Escríbenos</a>
+      <p class="bk-error" id="login-error" hidden></p>
+      <button type="submit" class="btn btn-white mc-submit">Entrar</button>
+    </form>
+
+    <!-- Registro: cliente nuevo (sin DNI). -->
+    <form id="register-form" class="mc-form" hidden>
+      <label class="bk-field-label" for="register-name">Nombre</label>
+      <input type="text" class="bk-input" id="register-name" placeholder="Ej: Juan" autocomplete="given-name" required>
+      <label class="bk-field-label" for="register-last">Apellido</label>
+      <input type="text" class="bk-input" id="register-last" placeholder="Ej: Pérez" autocomplete="family-name" required>
+      <label class="bk-field-label" for="register-phone">Teléfono (WhatsApp)</label>
+      <input type="tel" class="bk-input" id="register-phone" placeholder="Ej: 51987654321" inputmode="tel" autocomplete="tel" required>
+      <label class="bk-field-label" for="register-email">Correo electrónico (opcional)</label>
+      <input type="email" class="bk-input" id="register-email" placeholder="Ej: nombre@correo.com" inputmode="email" autocomplete="email">
+      <p class="bk-hint">Si lo escribes, ahí te llegan los avisos de tus citas.</p>
+      <label class="bk-field-label" for="register-password">Contraseña</label>
+      <input type="password" class="bk-input" id="register-password" placeholder="Mínimo 6 caracteres" autocomplete="new-password" required>
+      <label class="bk-check">
+        <input type="checkbox" id="register-terms" required>
+        <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener noreferrer">términos y condiciones</a>.</span>
+      </label>
+      <p class="bk-error" id="register-error" hidden></p>
+      <button type="submit" class="btn btn-white mc-submit">Crear cuenta</button>
+      <p class="mc-terms-note">Al registrarte aceptas los <a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a> y nuestra <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</p>
+    </form>
+  </section>
+
+  <!-- ── Vista: cambiar contraseña o celular con el enlace que manda el local (?clave= / ?celular=). ── -->
+  <section id="link-view" class="bk-client-card mc-auth-card" hidden>
+    <img src="images/logo/LOGO.png" alt="Baal Kaatana Barber Shop" class="bk-client-card-logo">
+    <h3 class="mc-forgot-title" id="link-title"></h3>
+
+    <form id="link-form" class="mc-form" novalidate>
+      <p class="bk-hint" id="link-hint"></p>
+      <label class="bk-field-label" for="link-phone" id="link-phone-label"></label>
+      <input type="tel" class="bk-input" id="link-phone" placeholder="Ej: 987654321" inputmode="tel" autocomplete="tel">
+      <label class="bk-field-label" for="link-second" id="link-second-label"></label>
+      <input class="bk-input" id="link-second">
+      <p class="bk-error" id="link-error" hidden></p>
+      <div class="bk-actionbar">
+        <button type="submit" class="btn btn-white mc-submit" id="link-submit"></button>
+      </div>
+      <button type="button" class="mc-link" id="link-back">‹ Ir a iniciar sesión</button>
+    </form>
+  </section>
+
+  <!-- ── Vista: crear contraseña con el enlace del admin (#46, ?activar=). ── -->
+  <section id="activate-view" class="bk-client-card mc-auth-card" hidden>
+    <img src="images/logo/LOGO.png" alt="Baal Kaatana Barber Shop" class="bk-client-card-logo">
+    <h3 class="mc-forgot-title">Crea tu contraseña</h3>
+
+    <form id="activate-form" class="mc-form" novalidate>
+      <p class="bk-hint">Escribe tu celular, el mismo que tiene tu ficha en Baal Kaatana. Después crea tu contraseña para entrar a tu cuenta.</p>
+      <label class="bk-field-label" for="activate-phone">Teléfono (WhatsApp)</label>
+      <input type="tel" class="bk-input" id="activate-phone" placeholder="Ej: 51987654321" inputmode="tel" autocomplete="tel">
+      <p class="bk-error" id="activate-phone-error" hidden></p>
+      <label class="bk-field-label" for="activate-password">Contraseña</label>
+      <input type="password" class="bk-input" id="activate-password" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+      <p class="bk-error" id="activate-password-error" hidden></p>
+      <label class="bk-check">
+        <input type="checkbox" id="activate-terms">
+        <span>Acepto los <a href="terminos.html" target="_blank" rel="noopener noreferrer">términos y condiciones</a>.</span>
+      </label>
+      <p class="bk-error" id="activate-terms-error" hidden></p>
+      <p class="bk-error" id="activate-error" hidden></p>
+      <div class="bk-actionbar">
+        <button type="submit" class="btn btn-white mc-submit">Crear contraseña</button>
+      </div>
+      <button type="button" class="mc-link" id="activate-back">‹ Ir a iniciar sesión</button>
+    </form>
+  </section>
+
+  <!-- ── Vista: logueado (mis citas) ── -->
+  <section id="dashboard-view" class="bk-modal bk-page-card mc-dash" hidden>
+    <div id="force-password" class="bk-policy" hidden>
+      <strong>Cambia tu contraseña</strong>
+      <p>Tu contraseña es temporal. Crea una nueva para ver tus citas.</p>
+      <label class="bk-field-label" for="force-password-input">Contraseña nueva</label>
+      <input type="password" class="bk-input" id="force-password-input" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
+      <p class="bk-error" id="force-password-error" hidden></p>
+      <button type="button" class="btn btn-white" id="force-password-btn">Guardar contraseña</button>
+    </div>
+    <div class="mc-dash-top">
+      <div>
+        <p class="mc-dash-date" id="dashboard-date"></p>
+        <h3 id="dashboard-greeting">¡Hola!</h3>
+      </div>
+      <span class="mc-avatar" id="dashboard-avatar" aria-hidden="true"></span>
+    </div>
+
+    <div id="email-prompt" class="bk-policy" hidden>
+      <strong>Agrega tu correo (opcional)</strong>
+      <p>Ahí te llegan la confirmación y el recordatorio de tus citas.</p>
+      <label class="bk-field-label" for="email-prompt-input">Correo electrónico</label>
+      <input type="email" class="bk-input" id="email-prompt-input" placeholder="Ej: nombre@correo.com" inputmode="email" autocomplete="email">
+      <p class="bk-error" id="email-prompt-error" hidden></p>
+      <button type="button" class="btn btn-white" id="email-prompt-btn">Guardar correo</button>
+    </div>
+
+    <!-- En escritorio: citas e historial a la izquierda, tarjeta a la derecha -->
+    <div class="mc-cols">
+      <div class="mc-col-citas">
+        <!-- Próxima cita: la primera de las pendientes; el resto va en "Más citas" -->
+        <h4 class="mc-section-title">Tu próxima cita</h4>
+        <div id="next-appt"></div>
+        <p class="bk-hint" id="next-empty" hidden>No tienes citas próximas.</p>
+        <h4 class="mc-section-title" id="upcoming-title" hidden>Más citas</h4>
+        <div id="upcoming-list" class="mc-appt-list"></div>
+
+        <h4 class="mc-section-title">Historial</h4>
+        <div id="past-list" class="mc-appt-list mc-history"></div>
+        <p class="bk-hint" id="past-empty" hidden>Todavía no tienes citas pasadas.</p>
+        <button type="button" class="mc-btn mc-btn-outline mc-history-more" id="past-more" hidden></button>
+
+        <!-- Cuentas familiares: reservar para hijos u otros familiares -->
+        <div id="family-section" hidden>
+        <h4 class="mc-section-title">Mi familia</h4>
+        <p class="bk-hint">Agrega a tus hijos u otros familiares para reservar por ellos. Cada uno suma sus propias visitas.</p>
+        <div id="family-invite" class="bk-policy" hidden>
+          <p id="family-invite-text"></p>
+          <button type="button" class="mc-btn mc-btn-outline" id="family-accept">Aceptar</button>
+          <button type="button" class="mc-btn mc-btn-quiet" id="family-reject">No aceptar</button>
+        </div>
+        <p class="bk-hint" id="family-holder" hidden><span></span> <button type="button" class="mc-btn mc-btn-quiet" id="family-leave">Salir</button></p>
+        <div id="family-list" class="mc-appt-list"></div>
+        <button type="button" class="mc-btn mc-btn-outline mc-history-more" id="family-add">+ Agregar familiar</button>
+        <div id="family-form" class="mc-family-form" hidden>
+          <label class="bk-field-label" for="family-name">Nombre de tu familiar</label>
+          <input type="text" class="bk-input" id="family-name" maxlength="60" placeholder="Ej: Pepe (hijo)">
+          <button type="button" class="btn btn-white" id="family-save">Guardar</button>
+          <label class="bk-field-label" for="family-phone">¿Ya tiene su propia cuenta? Escribe su celular</label>
+          <input type="tel" class="bk-input" id="family-phone" inputmode="tel" placeholder="Ej: 987654321">
+          <button type="button" class="mc-btn mc-btn-outline" id="family-invite-send">Enviar solicitud</button>
+        </div>
+        <p class="bk-error" id="family-error" hidden></p>
+        </div>
+      </div>
+
+      <!-- Tarjeta Baal: progreso real de visitas (endpoint público de fidelización) -->
+      <div id="loyalty-card" class="mc-loyalty" hidden></div>
+    </div>
+
+    <div class="mc-bottom">
+      <a href="reservar-citas.html" class="btn btn-white mc-cta">Reservar nueva cita</a>
+    </div>
+  </section>
+
+  <!-- ── Modal: reprogramar cita ── -->
+  <div class="bk-overlay" id="reschedule-modal">
+    <div class="bk-modal bk-rs-modal" role="dialog" aria-modal="true" aria-labelledby="reschedule-title">
+      <div class="bk-rs-head">
+        <h3 id="reschedule-title">Reprogramar cita</h3>
+        <button class="bk-close" id="reschedule-close" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="bk-rs-scroll">
+        <div class="bk-rs-current" id="reschedule-current"></div>
+        <div class="bk-rs-body">
+          <div class="bk-calendar bk-rs-calendar">
+            <div class="bk-cal-header">
+              <span class="bk-cal-title" id="reschedule-cal-title"></span>
+              <div class="bk-cal-nav">
+                <button type="button" class="bk-cal-prev" id="reschedule-prev" aria-label="Mes anterior">‹</button>
+                <button type="button" class="bk-cal-next" id="reschedule-next" aria-label="Mes siguiente">›</button>
+              </div>
+            </div>
+            <div class="bk-cal-weekdays">
+              <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span>
+            </div>
+            <div class="bk-cal-grid" id="reschedule-grid"></div>
+          </div>
+          <div class="bk-rs-times">
+            <p class="bk-slots-heading" id="reschedule-slots-heading">Elige un día en el calendario</p>
+            <p class="bk-day-notice" id="reschedule-notice" hidden></p>
+            <div class="bk-rs-slots" id="reschedule-slots"></div>
+          </div>
+        </div>
+      </div>
+      <div class="bk-rs-footer">
+        <p class="bk-error bk-rs-error" id="reschedule-error" hidden></p>
+        <p class="bk-rs-summary" id="reschedule-summary">Elige un horario</p>
+        <button type="button" class="btn btn-white bk-rs-confirm" id="reschedule-confirm" disabled>Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Modal de mensaje/confirmación propio (nunca usar confirm()/alert() nativos) ── -->
+  <div class="bk-overlay" id="message-modal">
+    <div class="bk-modal mc-message-modal">
+      <button class="bk-close" id="message-close" aria-label="Cerrar">&times;</button>
+      <h3 id="message-title" hidden></h3>
+      <p class="bk-hint" id="message-text"></p>
+      <div class="mc-message-actions">
+        <button type="button" class="btn btn-ghost" id="message-cancel-btn" hidden>Cancelar</button>
+        <button type="button" class="btn btn-white" id="message-confirm-btn">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+
+<script src="config.js?v=5"></script>
+<script src="calendario-horarios.js?v=1"></script>
+<script src="tarjeta.js?v=3"></script>
+<script src="mi-cuenta.js?v=29"></script>
+</body>
+</html>

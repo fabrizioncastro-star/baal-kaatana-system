@@ -1,0 +1,226 @@
+/* La vista de Agenda necesita el máximo espacio vertical posible para el
+   calendario: se recorta el padding superior del panel y el margen del
+   contenedor general, sin tocar el resto de secciones (tablas, etc). */
+.panel-section.agenda-panel {
+  padding-top: 0.75rem;
+  margin-top: 0;
+}
+
+.app-main:has(.agenda-panel) {
+  margin-top: 0;
+}
+
+.agenda-datenav {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.agenda-nav-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--protos-border-strong);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.agenda-nav-arrow {
+  color: #ffffff !important;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.agenda-nav-btn:hover { border-color: var(--protos-gold); }
+
+.agenda-date-label {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: var(--protos-text);
+  white-space: nowrap;
+}
+
+.agenda-today-btn {
+  background: none;
+  border: 1px solid var(--protos-border-strong);
+  color: var(--protos-text-muted);
+  padding: 0.4rem 0.9rem;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.agenda-today-btn:hover { border-color: var(--protos-gold); color: var(--protos-text); }
+
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border);
+  border-radius: 0;
+  font-size: 14px;
+  color: var(--protos-text-muted);
+  margin-right: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-dot.connected {
+  background: #4c9a6a;
+  box-shadow: 0 0 8px rgba(76, 154, 106, 0.6);
+}
+
+.status-dot.disconnected {
+  background: var(--protos-danger);
+  box-shadow: 0 0 8px rgba(192, 57, 43, 0.6);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.section-header h2 {
+  margin: 0;
+  color: var(--protos-text);
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.view-toggle {
+  display: flex;
+  border: 1px solid var(--protos-border-strong);
+  margin-right: 4px;
+}
+
+.view-toggle button {
+  padding: 0.5rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--protos-text-muted);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.view-toggle button + button { border-left: 1px solid var(--protos-border-strong); }
+
+.view-toggle button:hover { color: var(--protos-text); }
+
+.view-toggle button.active {
+  background: var(--protos-gold);
+  color: #0b0b0b;
+}
+
+.filter-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--protos-border-strong);
+  background: transparent;
+  color: var(--protos-text-muted);
+  border-radius: 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  border-color: var(--protos-gold);
+  color: var(--protos-text);
+}
+
+.filter-btn.active {
+  background: var(--protos-gold);
+  color: #0b0b0b;
+  border-color: var(--protos-gold);
+}
+
+.loading {
+  text-align: center;
+  padding: 2rem;
+  color: var(--protos-text-muted);
+  font-size: 17px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--protos-text-dim);
+}
+
+.empty-state p {
+  font-size: 17px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .connection-status {
+    margin-right: 0;
+  }
+
+  .agenda-datenav {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .agenda-date-label {
+    flex: 1;
+    min-width: 0;
+    white-space: normal;
+    text-align: center;
+    font-size: 17px;
+  }
+}

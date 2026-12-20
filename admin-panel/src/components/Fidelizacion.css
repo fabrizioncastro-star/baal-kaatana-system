@@ -1,0 +1,146 @@
+.btn-whatsapp:hover {
+  background-color: rgba(76, 154, 106, 0.16);
+  color: var(--protos-success);
+}
+
+.rewards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reward-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border);
+  border-radius: 0;
+}
+
+.reward-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--protos-gold-light);
+  flex-shrink: 0;
+}
+
+.reward-info {
+  flex: 1;
+}
+
+.reward-visits {
+  margin: 0 0 2px 0;
+  color: var(--protos-text-muted);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.reward-desc {
+  margin: 0;
+  color: var(--protos-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  letter-spacing: 0.02em;
+  font-size: 1.15rem;
+}
+
+.clients-list {
+  overflow-x: auto;
+}
+
+.clients-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.clients-table thead {
+  background: var(--protos-surface-2);
+  border-bottom: 1px solid var(--protos-border-strong);
+}
+
+.clients-table th {
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.clients-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--protos-border);
+  color: var(--protos-text);
+}
+
+.clients-table tbody tr:hover {
+  background-color: var(--protos-surface-2);
+}
+
+/* Sellos de 44px: 250px de ancho mínimo para que 10 sellos quepan en dos filas. */
+.visit-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 250px;
+}
+
+.visit-stamp {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--protos-border-strong);
+  background: transparent;
+  color: var(--protos-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.15s ease;
+}
+
+.visit-stamp:hover {
+  border-color: var(--protos-gold-light);
+  color: var(--protos-text);
+}
+
+.visit-stamp.filled {
+  background: var(--protos-gold-light);
+  border-color: var(--protos-gold-light);
+  color: #111;
+}
+
+@media (max-width: 768px) {
+  .clients-table {
+    font-size: 16px;
+  }
+
+  /* Sellos de visitas: botones de 44px en 5 por fila (2 filas) dentro de la celda,
+     en vez de apilarse uno debajo de otro en una columna angosta. */
+  .visit-stamps {
+    max-width: none;
+    min-width: 250px;
+    gap: 6px;
+  }
+
+  .visit-stamp {
+    width: 44px;
+    height: 44px;
+    font-size: 16px;
+  }
+
+  .clients-table th,
+  .clients-table td {
+    padding: 0.75rem;
+  }
+}

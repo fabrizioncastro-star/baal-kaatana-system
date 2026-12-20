@@ -1,0 +1,96 @@
+.sell-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.sell-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: all 0.2s;
+}
+
+.sell-card:hover:not(:disabled) {
+  border-color: var(--protos-gold);
+  transform: translateY(-2px);
+}
+
+.sell-card:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.sell-card-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  background: var(--protos-surface);
+}
+
+.sell-card-img-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--protos-text-dim);
+}
+
+.sell-card-info {
+  padding: 0.85rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sell-card-name {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--protos-text);
+  line-height: 1.25;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.sell-card-price {
+  font-weight: 700;
+  font-size: 17px;
+  color: var(--protos-gold-light);
+}
+
+.sell-card-stock {
+  font-size: 14px;
+  color: var(--protos-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.sell-card-stock.out {
+  color: var(--protos-danger);
+}
+
+.wiz-client-row-selected {
+  cursor: default;
+  justify-content: space-between;
+}
+
+.wiz-client-row-selected:hover {
+  border-color: var(--protos-border-strong);
+}
+
+.wiz-client-row-selected .btn-cancel {
+  padding: 0.4rem 0.9rem;
+  font-size: 14px;
+}
+
+/* Móvil: productos de a dos por fila (las tarjetas no ocupan toda la pantalla). */
+@media (max-width: 768px) {
+  .sell-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}

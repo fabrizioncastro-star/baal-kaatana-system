@@ -1,0 +1,36 @@
+.phone-input-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 1.25rem;
+}
+
+.phone-input-code {
+  flex: 0 0 110px;
+  padding: 0.7rem 0.5rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  border-radius: 0;
+  color: var(--protos-text);
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.phone-input-number {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 0.85rem;
+  background: var(--protos-surface-2);
+  border: 1px solid var(--protos-border-strong);
+  border-radius: 0;
+  color: var(--protos-text);
+  font-size: 16px;
+  font-family: inherit;
+}
+
+.phone-input-code:focus,
+.phone-input-number:focus {
+  outline: none;
+  border-color: var(--protos-gold);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15);
+}
